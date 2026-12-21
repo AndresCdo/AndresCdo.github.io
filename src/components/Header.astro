@@ -1,7 +1,10 @@
 ---
+import { site } from '../data/site';
+
 const navItems = [
   { href: '/',          label: 'Home' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/resume/',   label: 'Resume' },
   { href: '/blog/',     label: 'Blog' },
   { href: '/about/',    label: 'About' },
   { href: '/contact/',  label: 'Contact' },
@@ -15,7 +18,7 @@ const isActive = (href: string) =>
 <header class="site-header" id="site-header">
   <div class="wrapper header-inner">
     <!-- Logo -->
-    <a class="site-logo" href="/" aria-label="Andres Caicedo DevOps & Platform Engineer - Home">
+    <a class="site-logo" href="/" aria-label={`${site.name} ${site.role} - Home`}>
       <span class="site-logo__mark" aria-hidden="true">
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="32" height="32" rx="8" fill="url(#logo-gradient)"/>
@@ -32,7 +35,7 @@ const isActive = (href: string) =>
       </span>
       <span class="site-logo__text">
         <span class="site-logo__name">Andres Caicedo</span>
-        <span class="site-logo__role">DevOps & Platform Engineer</span>
+        <span class="site-logo__role">{site.role}</span>
       </span>
     </a>
 
@@ -119,7 +122,7 @@ const isActive = (href: string) =>
     </ul>
     <div class="mobile-drawer__footer">
       <p>Andres Caicedo</p>
-      <p class="mobile-drawer__subtitle">DevOps & Platform Engineer</p>
+      <p class="mobile-drawer__subtitle">{site.role}</p>
     </div>
   </nav>
 </div>

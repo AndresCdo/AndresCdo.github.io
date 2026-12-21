@@ -433,7 +433,7 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; font-
 /* ── Project cards ─────────────────────────────────────────────────────────── */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
   gap: var(--space-6);
   margin-top: var(--space-8);
 }
@@ -940,9 +940,10 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; font-
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-on-scroll {
+  .js .animate-on-scroll {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 
   .btn:hover,
@@ -973,4 +974,22 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; font-
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) var(--color-bg);
+}
+
+/* ── Print ─────────────────────────────────────────────────────────────────── */
+@page { margin: 11mm 13mm; }
+
+@media print {
+  :root,
+  [data-theme='dark'] {
+    --color-bg:         #ffffff;
+    --color-text:       #1a1d23;
+    --color-text-muted: #4b5563;
+    --color-heading:    #0d1117;
+    --color-brand:      #3f40b5;
+    --color-border:     #c8cdd3;
+  }
+  body { background: none; }
+  .site-header, .site-footer, .mobile-drawer, .header-progress, .skip-link { display: none !important; }
+  .js .animate-on-scroll { opacity: 1; transform: none; }
 }

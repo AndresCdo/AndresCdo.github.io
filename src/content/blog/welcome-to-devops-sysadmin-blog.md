@@ -20,4 +20,4 @@ This blog is where I document practical DevOps work: improving CI/CD pipelines, 
 
 I use writing to think clearly, keep a record of decisions, and share lessons learned. If a post helps you solve a real problem faster, then it did its job.
 
-If you have feedback or a topic you'd like me to cover, feel free to connect on [LinkedIn](https://www.linkedin.com/in/andres-caicedo-58888720a/).
+If you have feedback or a topic you'd like me to cover, feel free to connect on [LinkedIn](https://www.linkedin.com/in/andrescdo/).

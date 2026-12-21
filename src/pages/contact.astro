@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Contact"
-  description="Get in touch with Andres Caicedo about DevOps, CI/CD, Linux operations, or collaboration opportunities."
+  description="Get in touch with Andres Caicedo about remote full-stack and DevOps roles, contract work or open source."
   schema={{
     '@type': 'ContactPage',
     name: 'Contact Andres Caicedo',
@@ -18,8 +18,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="page-label">Contact</p>
       <h1>Get in Touch</h1>
       <p class="page-subtitle">
-        Have a project in mind, a question about DevOps, or just want to say hello?
-        I'd love to hear from you.
+        Hiring, need help with a deployment, or have a question about my work?
+        Write to me in English or Spanish.
       </p>
     </header>
 
@@ -155,12 +155,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <div>
                 <p class="contact-label">LinkedIn</p>
                 <a
-                  href="https://www.linkedin.com/in/andres-caicedo-58888720a/"
+                  href="https://www.linkedin.com/in/andrescdo/"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="contact-link"
                 >
-                  andres-caicedo<span class="sr-only"> (opens in new tab)</span>
+                  andrescdo<span class="sr-only"> (opens in new tab)</span>
                 </a>
               </div>
             </li>
@@ -187,13 +187,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="availability-card">
           <div class="availability-header">
             <span class="availability-dot" aria-hidden="true"></span>
-            <p class="availability-title">Open to collaboration on</p>
+            <p class="availability-title">Available now for</p>
           </div>
           <ul class="availability-list">
-            <li>CI/CD and release workflow improvements</li>
-            <li>Linux operations and automation work</li>
+            <li>Remote full-time or contract roles</li>
+            <li>DevOps, platform and full-stack work</li>
+            <li>Containerizing and modernizing legacy applications</li>
             <li>Open-source collaboration</li>
-            <li>Technical writing and knowledge sharing</li>
           </ul>
         </div>
       </aside>
@@ -223,6 +223,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     field.removeAttribute('aria-invalid');
     if (errorEl) errorEl.textContent = '';
   }
+
+  // Links such as /contact/?subject=Job%20opportunity fill in the subject
+  const presetSubject = new URLSearchParams(window.location.search).get('subject');
+  const subjectField = document.getElementById('subject') as HTMLInputElement | null;
+  if (presetSubject && subjectField) subjectField.value = presetSubject;
 
   if (form && btn && status) {
     form.addEventListener('submit', async (e) => {

@@ -1,18 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
 import { skills } from '../data/skills';
+import { experience, education, publication } from '../data/experience';
 import SystemIcon from '../components/SystemIcon.astro';
 
-const experience = [
-  { period: 'Current', title: 'DevOps & Platform Engineer', desc: 'Building and improving CI/CD pipelines, managing Linux infrastructure, and automating workflows.' },
-  { period: 'Ongoing', title: 'Open Source Contributor', desc: 'Contributing to DevOps and automation tools, sharing knowledge through blog posts and code.' },
-  { period: 'Foundation', title: 'Systems & Linux Administration', desc: 'Day-to-day Linux operations, server maintenance, networking, and security fundamentals.' },
-];
 ---
 
 <BaseLayout
-  title="About — Andres Caicedo | DevOps & Platform Engineer"
-  description="Andres Caicedo is a DevOps and Platform Engineer focused on CI/CD pipelines, Linux operations, and automation with Python."
+  title={`About — ${site.name}`}
+  description={site.description}
   schema={{
     '@type': 'AboutPage',
     name: 'About Andres Caicedo',
@@ -21,9 +18,8 @@ const experience = [
     mainEntity: {
       '@type': 'Person',
       name: 'Andres Caicedo',
-      jobTitle: 'DevOps & Platform Engineer',
-      description:
-        'DevOps and Platform Engineer focused on CI/CD pipelines, Linux operations, and Python automation.',
+      jobTitle: site.role,
+      description: site.description,
     },
   }}
 >
@@ -52,11 +48,15 @@ const experience = [
         <div class="about-hero-text">
           <p class="about-label">About Me</p>
           <h1>Hi, I'm <span class="gradient-text">Andres Caicedo</span></h1>
-          <p class="about-tagline">DevOps & Platform Engineer</p>
+          <p class="about-tagline">{site.role}</p>
           <p class="about-bio">
-            I work on the practical side of DevOps: helping teams ship changes safely and consistently.
-            My strongest areas are CI/CD pipeline design, Linux operations, and automation with Python
-            and Bash to reduce manual work.
+            I started in DevOps in 2021 and now work across the whole stack, from Linux servers and
+            release pipelines to Java back ends and the pages people use.
+          </p>
+          <p class="about-bio">
+            I am also studying Computer Science at Universidad Nacional de Colombia, where I contribute
+            to open-source research tools. Before that I studied physics
+            and electrical engineering at Universidad del Valle.
           </p>
           <div class="about-cta">
             <a class="btn btn--primary" href="/projects/">
@@ -72,42 +72,11 @@ const experience = [
       </div>
     </section>
 
-    <!-- What I do -->
-    <section class="about-section animate-on-scroll">
-      <div class="about-section__header">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        <h2>What I Do</h2>
-      </div>
-      <div class="about-cards">
-        <div class="about-card">
-          <div class="about-card__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </div>
-          <h3>CI/CD Pipelines</h3>
-          <p>Build and improve release workflows for safe, consistent delivery across environments.</p>
-        </div>
-        <div class="about-card">
-          <div class="about-card__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3>Linux Operations</h3>
-          <p>Maintain and optimize Linux-based systems that development teams depend on daily.</p>
-        </div>
-        <div class="about-card">
-          <div class="about-card__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </div>
-          <h3>Automation & Tooling</h3>
-          <p>Automate repetitive operational tasks with Python and Bash to reduce manual work.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- Journey -->
     <section class="about-section animate-on-scroll">
       <div class="about-section__header">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <h2>Journey</h2>
+        <h2>Experience</h2>
       </div>
       <div class="timeline">
         {experience.map((exp, i) => (
@@ -116,8 +85,29 @@ const experience = [
             <div class="timeline-content">
               <span class="timeline-period">{exp.period}</span>
               <h3 class="timeline-title">{exp.title}</h3>
-              <p class="timeline-desc">{exp.desc}</p>
+              <p class="timeline-org">{exp.org} · {exp.place}</p>
+              <ul class="timeline-desc">{exp.highlights.map(h => <li>{h}</li>)}</ul>
+              {exp.link && <a class="timeline-link" href={exp.link.href}>{exp.link.label}</a>}
             </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Publication and education -->
+    <section class="about-section animate-on-scroll">
+      <div class="about-section__header">
+        <h2>Publication and education</h2>
+      </div>
+      <div class="about-list">
+        <div>
+          <h3><a href={publication.url} target="_blank" rel="noopener noreferrer">{publication.title}<span class="sr-only"> (opens in new tab)</span></a></h3>
+          <p>{publication.venue}. {publication.note}</p>
+        </div>
+        {education.map(item => (
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.org} · {item.period}</p>
           </div>
         ))}
       </div>
@@ -159,11 +149,11 @@ const experience = [
           </div>
           <svg class="connect-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
         </a>
-        <a href="https://www.linkedin.com/in/andres-caicedo-58888720a/" target="_blank" rel="noopener noreferrer" class="connect-card">
+        <a href="https://www.linkedin.com/in/andrescdo/" target="_blank" rel="noopener noreferrer" class="connect-card">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           <div>
             <p class="connect-card__label">LinkedIn</p>
-            <p class="connect-card__handle">andres-caicedo<span class="sr-only"> (opens in new tab)</span></p>
+            <p class="connect-card__handle">andrescdo<span class="sr-only"> (opens in new tab)</span></p>
           </div>
           <svg class="connect-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
         </a>
@@ -247,10 +237,11 @@ const experience = [
     color: var(--color-text-muted);
     max-width: 60ch;
     line-height: var(--leading-normal);
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-4);
   }
 
   .about-cta {
+    margin-top: var(--space-8);
     display: flex;
     gap: var(--space-4);
     flex-wrap: wrap;
@@ -273,52 +264,11 @@ const experience = [
     margin: 0;
   }
 
-  /* ── What I Do cards ── */
-  .about-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: var(--space-6);
-  }
-
-  .about-card {
-    background: var(--gradient-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    padding: var(--space-6);
-    transition:
-      border-color var(--transition),
-      box-shadow var(--transition-slow),
-      transform var(--transition-fast);
-  }
-  .about-card:hover {
-    border-color: var(--color-brand);
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-3px);
-  }
-
-  .about-card__icon {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-lg);
-    background: var(--color-brand-light);
-    color: var(--color-brand);
-    margin-bottom: var(--space-4);
-  }
-
-  .about-card h3 {
-    font-size: var(--text-base);
-    margin-bottom: var(--space-2);
-  }
-
-  .about-card p {
-    font-size: var(--text-base);
-    color: var(--color-text-muted);
-    line-height: var(--leading-normal);
-    margin: 0;
-  }
+  /* ── Publication and education ── */
+  .about-list > div { padding-block: var(--space-4); }
+  .about-list > div + div { border-top: 1px solid var(--color-border); }
+  .about-list h3 { font-size: var(--text-lg); margin-bottom: var(--space-1); }
+  .about-list p { color: var(--color-text-muted); }
 
   /* ── Timeline ── */
   .timeline {
@@ -374,9 +324,12 @@ const experience = [
     font-size: var(--text-base);
     color: var(--color-text-muted);
     line-height: var(--leading-normal);
-    max-width: 55ch;
+    max-width: 70ch;
     margin: 0;
+    padding-left: var(--space-5);
   }
+  .timeline-org { color: var(--color-text); margin-bottom: var(--space-2); }
+  .timeline-link { display: inline-block; margin-top: var(--space-3); font-weight: 600; }
 
   /* ── Skills ── */
   .skills-grid {

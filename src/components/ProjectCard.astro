@@ -1,0 +1,60 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  delay?:  number;
+}
+
+const { project, delay = 0 } = Astro.props;
+const external = /^https?:\/\//.test(project.url);
+const linkAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<article class="project-card animate-on-scroll" style={`--delay: ${delay}s`}>
+  <div class="project-card__header">
+    <span class="project-card__category">{project.category}</span>
+    <h3 class="project-card__title">
+      <a href={project.url} {...linkAttrs}>
+        {project.title}
+        {external && (
+          <>
+            <span class="external-link-indicator" aria-hidden="true">↗</span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </>
+        )}
+      </a>
+    </h3>
+  </div>
+  <p class="project-card__description">{project.description}</p>
+  <footer class="project-card__footer">
+    <ul class="tech-stack" aria-label="Technologies used">
+      {project.tech.map(t => <li class="tech-badge">{t}</li>)}
+    </ul>
+    <a
+      class="btn btn--outline btn--sm"
+      href={project.url}
+      {...linkAttrs}
+      aria-label={`${project.cta}: ${project.title}${external ? ' (opens in new tab)' : ''}`}
+    >
+      {project.cta}
+    </a>
+
+    {project.links?.length ? (
+      <div class="project-card__repos">
+        <span class="project-card__repos-label">Related links</span>
+        <ul class="project-card__repos-list" role="list">
+          {project.links.map(link => (
+            <li>
+              <a href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.name}
+                <span class="external-link-indicator" aria-hidden="true">↗</span>
+                <span class="sr-only"> (opens in new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : null}
+  </footer>
+</article>
