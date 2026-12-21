@@ -1,6 +1,6 @@
 # andrescdo.github.io
 
-Personal portfolio and technical blog focused on CI/CD pipelines, Linux operations, and Python automation — built with [Astro 4](https://astro.build).
+Portfolio, resume and technical blog of Andres Caicedo, full-stack and DevOps engineer. Built with [Astro](https://astro.build).
 
 🌐 **Live site:** [andrescdo.github.io](https://andrescdo.github.io)
 
@@ -10,7 +10,7 @@ Personal portfolio and technical blog focused on CI/CD pipelines, Linux operatio
 
 | Layer | Choice |
 |-------|--------|
-| Framework | Astro 4 (`^4.16.18`) |
+| Framework | Astro 7 |
 | Language | TypeScript (strict) |
 | Styling | CSS custom properties (single global token file) |
 | Content | Astro Content Collections + Zod |
@@ -23,7 +23,7 @@ Personal portfolio and technical blog focused on CI/CD pipelines, Linux operatio
 
 ## Local development
 
-**Prerequisites:** Node ≥ 18, pnpm ≥ 9
+**Prerequisites:** Node 22, pnpm 10 (the versions used in CI)
 
 ```bash
 # Install dependencies
@@ -49,11 +49,13 @@ pnpm preview
 ```
 .
 ├── src/
-│   ├── components/       # Header.astro, Footer.astro
+│   ├── components/       # Header, Footer, ProjectCard, SystemIcon
+│   ├── content.config.ts # Content Collections schema (Zod)
 │   ├── content/
-│   │   ├── config.ts     # Content Collections schema (Zod)
 │   │   └── blog/         # Markdown blog posts
 │   ├── data/
+│   │   ├── site.ts       # Name, role and profile links
+│   │   ├── experience.ts # Work history, education, publication
 │   │   ├── projects.ts   # Typed project data
 │   │   └── skills.ts     # Typed skills/tech-stack data
 │   ├── layouts/
@@ -63,6 +65,9 @@ pnpm preview
 │   │   ├── index.astro        # Home
 │   │   ├── about.astro        # About
 │   │   ├── projects.astro     # Projects portfolio
+│   │   ├── projects/
+│   │   │   └── starexec.astro # StarExec case study
+│   │   ├── resume.astro       # Resume, with a print layout
 │   │   ├── contact.astro      # Contact form (Formspree)
 │   │   ├── 404.astro          # Custom 404
 │   │   ├── blog/
@@ -105,9 +110,9 @@ The post will automatically appear in the blog archive, RSS feed, and sitemap.
 
 ## Configuration notes
 
-### Contact / newsletter form
-Both forms submit to [Formspree](https://formspree.io) (`xvzwwjeo`).
-The endpoint is set in `src/pages/contact.astro` and `src/pages/index.astro`.
+### Contact form
+The form submits to [Formspree](https://formspree.io) (`xvzwwjeo`).
+The endpoint is set in `src/pages/contact.astro`.
 
 ### Theme
 Dark/light mode is implemented with CSS `data-theme` on `<html>`. The active theme
@@ -119,7 +124,7 @@ no flash of unstyled content.
 
 ## Deployment
 
-Push to `main` → GitHub Actions runs:
+Push to `master` → GitHub Actions runs:
 1. `pnpm install --frozen-lockfile`
 2. `pnpm check` (TypeScript + Astro diagnostics)
 3. `pnpm build` → `dist/`

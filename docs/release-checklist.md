@@ -4,9 +4,11 @@ Use this checklist before publishing updates to production.
 
 ## 1) Content quality
 
-- [ ] Role/title is consistent across key pages (`DevOps & Platform Engineer`).
+- [ ] Role/title is consistent across key pages (set in `src/data/site.ts`).
 - [ ] Homepage, About, Projects, Contact copy is factual and free of overclaims.
 - [ ] No placeholder/demo language in public-facing pages.
+- [ ] Every project links to public code, a demo or a case study.
+- [ ] Contribution counts still match GitHub.
 - [ ] Project CTAs and destinations are truthful (no broken or misleading links).
 
 ## 2) Links and navigation
