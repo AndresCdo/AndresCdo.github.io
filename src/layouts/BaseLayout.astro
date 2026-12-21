@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { site } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -13,7 +14,7 @@ interface Props {
 
 const {
   title,
-  description = 'Personal site and blog of Andres Caicedo — focused on CI/CD pipelines, Linux operations, and automation with Python.',
+  description = site.description,
   ogImage = '/og-default.png',
   noindex = false,
   schema,
@@ -33,11 +34,11 @@ const siteSchemaGraph = {
       '@id': personId,
       name: 'Andres Caicedo',
       url: siteURL,
-      jobTitle: 'DevOps & Platform Engineer',
+      jobTitle: site.role,
       sameAs: [
-        'https://github.com/AndresCdo',
-        'https://www.linkedin.com/in/andres-caicedo-58888720a/',
-        'https://twitter.com/AndresCdo',
+        site.github,
+        site.linkedin,
+        site.twitter,
       ],
     },
     {

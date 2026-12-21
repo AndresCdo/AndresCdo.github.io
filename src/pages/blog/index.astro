@@ -8,7 +8,7 @@ const allPosts = (await getCollection('blog'))
 
 // Group by year
 const byYear = allPosts.reduce<Record<string, typeof allPosts>>((acc, post) => {
-  const year = post.data.date.getFullYear().toString();
+  const year = post.data.date.getUTCFullYear().toString();
   (acc[year] ??= []).push(post);
   return acc;
 }, {});
@@ -57,7 +57,7 @@ const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
             {byYear[year]!.map(post => (
               <li class="archive-item">
                 <time class="archive-date" datetime={post.data.date.toISOString()}>
-                  {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                  {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}
                 </time>
                 <a class="archive-link" href={`/blog/${post.id}/`}>
                   {post.data.title}

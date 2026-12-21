@@ -4,31 +4,23 @@ Reusable copy for website, LinkedIn, CV, and project introductions.
 
 ## Core positioning
 
-**Primary title:** DevOps & Platform Engineer
+**Primary title:** Full-Stack & DevOps Engineer
 
-**Focus areas:** CI/CD pipelines, Linux operations, and automation with Python.
+**Focus areas:** containers, CI/CD and modernizing legacy Java and Python applications.
 
 ## Short bio (1 sentence)
 
-I’m Andres Caicedo, a DevOps & Platform Engineer focused on building reliable CI/CD workflows, improving Linux operations, and reducing manual work through automation.
+I’m Andres Caicedo, a full-stack and DevOps engineer and the main contributor to the containerised branch of StarExec, a Java platform used in automated reasoning research.
 
 ## Medium bio (3–4 sentences)
 
-I work at the intersection of engineering and operations, with a practical focus on delivery reliability and system maintainability. My core strengths are CI/CD pipeline design, Linux operations, and automation with Python and Bash. I enjoy turning repetitive operational tasks into repeatable workflows that are easier to run and support. On this site, I share projects, technical notes, and case-study style write-ups from real work.
+I take software that is hard to deploy and make it routine to build, test and release. Since February 2025 I have been the main contributor to the containerised branch of StarExec, with 2,200+ commits and 300+ merged pull requests, all public. The work covers Docker, Podman and Helm packaging, a gated release pipeline, security hardening and a web stack upgrade. I work remotely from Colombia in English or Spanish.
 
 ## LinkedIn headline options
 
-1. DevOps & Platform Engineer | CI/CD Pipelines | Linux Operations | Python Automation
-2. DevOps Engineer | Release Workflows, Linux Reliability, and Operational Automation
-3. Platform-minded DevOps Engineer | CI/CD, Linux Systems, Python Tooling
-
-## About section (LinkedIn/CV summary)
-
-I’m a DevOps & Platform Engineer with hands-on experience building and improving release workflows, operating Linux environments, and automating repetitive tasks.
-
-My work centers on practical outcomes: safer deployments, more consistent operations, and less manual overhead for engineering teams. I use CI/CD tooling, scripting, and infrastructure practices to make systems easier to run and support over time.
-
-I write to document lessons learned and share implementation-focused guidance through project notes and case studies.
+1. Full-Stack & DevOps Engineer | Java, Python, Docker, Kubernetes | Main contributor to StarExec
+2. DevOps Engineer | I containerize and modernize legacy applications | Remote, GMT-5
+3. Full-Stack & DevOps Engineer | CI/CD, containers, Linux | 300+ merged open-source PRs
 
 ## Project description template (problem → approach → outcome)
 

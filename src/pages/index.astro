@@ -1,124 +1,91 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { featuredProjects } from '../data/projects';
-import { getCollection } from 'astro:content';
+import ProjectCard from '../components/ProjectCard.astro';
 import SystemIcon from '../components/SystemIcon.astro';
+import { featuredProjects } from '../data/projects';
+import { publication } from '../data/experience';
+import { site } from '../data/site';
+import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog'))
   .filter(p => !p.data.draft)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
 
-const isExternalUrl = (url: string) => /^https?:\/\//.test(url);
-const isContactSubjectUrl = (url: string) => url.startsWith('/contact/?subject=');
-
 const coreStack = [
-  { name: 'GitHub Actions', icon: 'workflow' },
-  { name: 'Linux',          icon: 'server' },
-  { name: 'Python',         icon: 'code' },
-  { name: 'Bash',           icon: 'terminal' },
+  { name: 'Java',           icon: 'code' },
+  { name: 'Python',         icon: 'terminal' },
   { name: 'Docker',         icon: 'package' },
   { name: 'Kubernetes',     icon: 'cluster' },
+  { name: 'GitHub Actions', icon: 'workflow' },
   { name: 'Terraform',      icon: 'layers' },
-  { name: 'GCP',            icon: 'cloud' },
+  { name: 'Ansible',        icon: 'git-branch' },
+  { name: 'Linux',          icon: 'server' },
+];
+
+const proof = [
+  { value: '2,200+', label: 'commits to StarExec', href: 'https://github.com/StarExecMiami/StarExec/commits/containerised?author=AndresCdo' },
+  { value: '300+',   label: 'merged pull requests',       href: 'https://github.com/StarExecMiami/StarExec/pulls?q=is%3Apr+is%3Amerged+author%3AAndresCdo' },
+  { value: '1',      label: 'arXiv paper as co-author',   href: publication.url },
 ];
 ---
 
 <BaseLayout
-  title="Andres Caicedo — DevOps & Platform Engineer"
-  description="Personal site and blog of Andres Caicedo — focused on CI/CD pipelines, Linux operations, and automation with Python."
+  title={`${site.name} — ${site.role}`}
+  description={site.description}
   schema={{
-    '@type': 'CollectionPage',
+    '@type': 'ProfilePage',
     name: 'Homepage',
     url: 'https://andrescdo.github.io/',
     inLanguage: 'en',
-    about: {
+    mainEntity: {
       '@type': 'Person',
-      name: 'Andres Caicedo',
-      jobTitle: 'DevOps & Platform Engineer',
-      knowsAbout: [
-        'CI/CD pipelines',
-        'Linux operations',
-        'Python automation',
-        'Kubernetes',
-        'Terraform',
-      ],
+      name: site.name,
+      jobTitle: site.role,
+      knowsAbout: ['Java', 'Python', 'Docker', 'Kubernetes', 'CI/CD', 'Linux'],
     },
   }}
 >
 
   <!-- ── Hero ─────────────────────────────────────────────────────────────── -->
   <section class="hero" aria-label="Introduction">
-    <!-- Animated background elements -->
     <div class="hero-bg" aria-hidden="true">
       <div class="hero-orb hero-orb--1"></div>
       <div class="hero-orb hero-orb--2"></div>
-      <div class="hero-orb hero-orb--3"></div>
       <div class="hero-grid"></div>
     </div>
 
     <div class="wrapper hero-inner">
       <div class="hero-text">
-        <div class="hero-badge-label">
+        <p class="hero-badge-label">
           <span class="hero-badge-dot" aria-hidden="true"></span>
-          Available for collaboration
-        </div>
+          Available now for remote work
+        </p>
         <h1 class="hero-name">
-          <span class="hero-greeting">Hi, I'm</span>
-          <span class="gradient-text gradient-text--animated">Andres Caicedo</span>
+          <span class="gradient-text">{site.name}</span>
         </h1>
-        <p class="hero-tagline">
-          <span class="hero-typing" id="hero-typing">DevOps & Platform Engineer</span>
-          <span class="hero-cursor" aria-hidden="true">|</span>
-        </p>
+        <p class="hero-tagline">{site.role}</p>
         <p class="hero-description">
-          I build reliable delivery pipelines, improve Linux-based operations, and automate repetitive
-          work with Python. This site documents what I learn, build, and improve over time.
+          I take software that is hard to deploy and make it routine to build, test and release.
+          Since 2025 I have been the main contributor to the containerised branch of StarExec,
+          a Java platform used in automated reasoning research.
         </p>
-        <ul class="hero-proof-list" aria-label="Core collaboration areas">
-          <li>CI/CD and release workflow improvements</li>
-          <li>Linux operations and platform reliability</li>
-          <li>Python and Bash automation for repetitive tasks</li>
-        </ul>
         <div class="hero-actions">
-          <a class="btn btn--primary btn--lg hero-cta" href="/projects/">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            View Projects
-          </a>
-          <a class="btn btn--outline btn--lg" href="/blog/">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            Read the Blog
-          </a>
+          <a class="btn btn--primary btn--lg" href="/projects/starexec/">Read the StarExec case study</a>
+          <a class="btn btn--outline btn--lg" href="/resume/">View resume</a>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-terminal">
-          <div class="hero-terminal__bar">
-            <span class="dot dot--red"></span>
-            <span class="dot dot--yellow"></span>
-            <span class="dot dot--green"></span>
-            <span class="hero-terminal__title">terminal</span>
-          </div>
-          <div class="hero-terminal__body">
-            <code>
-              <span class="t-prompt">$</span> <span class="t-cmd">whoami</span><br/>
-              <span class="t-output">andres-caicedo</span><br/>
-              <span class="t-prompt">$</span> <span class="t-cmd">cat</span> <span class="t-flag">role.txt</span><br/>
-              <span class="t-output">DevOps & Platform Engineer</span><br/>
-              <span class="t-prompt">$</span> <span class="t-cmd">ls</span> <span class="t-flag">skills/</span><br/>
-              <span class="t-output">ci-cd/ linux/ python/ k8s/ terraform/</span><br/>
-              <span class="t-prompt">$</span> <span class="t-cursor">_</span>
-            </code>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Scroll indicator -->
-    <div class="scroll-indicator" aria-hidden="true">
-      <div class="scroll-indicator__mouse">
-        <div class="scroll-indicator__dot"></div>
-      </div>
+      <ul class="hero-proof" role="list" aria-label="Public work, counted in December 2026">
+        {proof.map(item => (
+          <li>
+            <a href={item.href} target="_blank" rel="noopener noreferrer">
+              <strong>{item.value}</strong>
+              <span>{item.label}<span class="external-link-indicator" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -156,66 +123,7 @@ const coreStack = [
       </header>
 
       <div class="projects-grid">
-        {featuredProjects.map((project, i) => (
-          <article class="project-card animate-on-scroll" style={`--delay: ${i * 0.1}s`}>
-            <div class="project-card__header">
-              <span class="project-card__category">{project.category}</span>
-              <h3 class="project-card__title">
-                <a
-                  href={project.url}
-                  target={isExternalUrl(project.url) ? '_blank' : undefined}
-                  rel={isExternalUrl(project.url) ? 'noopener noreferrer' : undefined}
-                >
-                  {project.title}
-                  {isExternalUrl(project.url) && (
-                    <>
-                      <span class="external-link-indicator" aria-hidden="true">↗</span>
-                      <span class="sr-only"> (opens in new tab)</span>
-                    </>
-                  )}
-                </a>
-              </h3>
-            </div>
-            <p class="project-card__description">{project.description}</p>
-            <footer class="project-card__footer">
-              <ul class="tech-stack">
-                {project.tech.slice(0, 4).map(t => <li class="tech-badge">{t}</li>)}
-              </ul>
-               <a
-                  class="btn btn--outline btn--sm"
-                  href={project.url}
-                  target={isExternalUrl(project.url) ? '_blank' : undefined}
-                  rel={isExternalUrl(project.url) ? 'noopener noreferrer' : undefined}
-                  aria-label={isExternalUrl(project.url) ? `View project (opens in new tab)` : isContactSubjectUrl(project.url) ? 'Discuss project' : 'View project'}
-               >
-                 {isContactSubjectUrl(project.url) ? 'Discuss project' : 'View project'}
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-               </a>
-
-               {project.relatedRepos?.length ? (
-                 <div class="project-card__repos">
-                   <span class="project-card__repos-label">Related repositories</span>
-                   <ul class="project-card__repos-list" role="list">
-                     {project.relatedRepos.slice(0, 2).map((repo) => (
-                       <li>
-                         <a
-                           href={repo.url}
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           aria-label={`Open ${repo.name} repository (opens in new tab)`}
-                         >
-                           {repo.name}
-                           <span class="external-link-indicator" aria-hidden="true">↗</span>
-                           <span class="sr-only"> (opens in new tab)</span>
-                         </a>
-                       </li>
-                     ))}
-                   </ul>
-                 </div>
-               ) : null}
-             </footer>
-           </article>
-         ))}
+        {featuredProjects.map((project, i) => <ProjectCard project={project} delay={i * 0.1} />)}
       </div>
     </div>
   </section>
@@ -240,7 +148,7 @@ const coreStack = [
             <li class="post-item animate-on-scroll" style={`--delay: ${i * 0.1}s`}>
               <div class="post-item__meta">
                 <time datetime={post.data.date.toISOString()}>
-                  {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+                  {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
                 </time>
                 {(post.data.categories ?? []).map((c: string) => <span class="tag">{c}</span>)}
               </div>
@@ -263,140 +171,15 @@ const coreStack = [
     </div>
   </section>
 
-  <!-- ── Newsletter CTA ────────────────────────────────────────────────────── -->
+  <!-- ── Hiring CTA ────────────────────────────────────────────────────────── -->
   <section class="home-section home-section--cta animate-on-scroll" aria-labelledby="cta-heading">
     <div class="wrapper cta-block" style="position: relative; z-index: 1;">
-      <div class="cta-icon" aria-hidden="true">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      </div>
-      <h2 id="cta-heading">Stay in the loop</h2>
-      <p>Get notified about new posts and projects. No spam, unsubscribe anytime.</p>
-      <form
-        id="newsletter-form"
-        class="newsletter-form"
-        action="https://formspree.io/f/xvzwwjeo"
-        method="POST"
-        aria-label="Newsletter signup"
-      >
-        <div class="newsletter-form-row">
-          <label for="newsletter-email" class="sr-only">Email address</label>
-          <input
-            type="email"
-            id="newsletter-email"
-            name="email"
-            placeholder="your@email.com"
-            required
-            autocomplete="email"
-            aria-required="true"
-          />
-          <button type="submit" class="btn btn--primary btn--lg newsletter-btn">
-            Subscribe
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </button>
-        </div>
-        <input type="hidden" name="_subject" value="New newsletter subscriber" />
-        <input type="text"   name="_gotcha"  style="display:none" tabindex="-1" autocomplete="off" />
-      </form>
-      <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite"></p>
-      <p class="rss-hint">
-        Or <a href="/rss.xml">subscribe via RSS</a>
-      </p>
-      <p class="newsletter-privacy">
-        By subscribing, you agree to receive occasional updates about new posts and projects.
-        No spam, and unsubscribe anytime.
-      </p>
+      <h2 id="cta-heading">Hiring for a remote engineering role?</h2>
+      <p>I work from Colombia (GMT-5), in English or Spanish, and I can start immediately.</p>
+      <a class="btn btn--lg cta-btn" href={site.hireUrl}>Send me a message</a>
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  // ── Typing animation ──────────────────────────────────────────────────
-  document.addEventListener('DOMContentLoaded', () => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isLargeViewport = window.matchMedia('(min-width: 1024px)').matches;
-    if (prefersReducedMotion || !isLargeViewport) return;
-
-    const el = document.getElementById('hero-typing');
-    if (!el) return;
-    const typingEl = el;
-
-    const titles = [
-      'DevOps & Platform Engineer',
-      'CI/CD Pipeline Architect',
-      'Linux Operations Expert',
-      'Automation Enthusiast',
-    ];
-    let titleIdx = 0;
-    let charIdx = titles[0].length;
-    let deleting = false;
-
-    function tick() {
-      const current = titles[titleIdx];
-
-      if (deleting) {
-        charIdx--;
-        typingEl.textContent = current.substring(0, charIdx);
-        if (charIdx === 0) {
-          deleting = false;
-          titleIdx = (titleIdx + 1) % titles.length;
-          setTimeout(tick, 400);
-          return;
-        }
-        setTimeout(tick, 30);
-      } else {
-        charIdx++;
-        typingEl.textContent = titles[titleIdx].substring(0, charIdx);
-        if (charIdx === titles[titleIdx].length) {
-          deleting = true;
-          setTimeout(tick, 2500);
-          return;
-        }
-        setTimeout(tick, 60);
-      }
-    }
-
-    // Start after initial display
-    setTimeout(() => {
-      deleting = true;
-      tick();
-    }, 2500);
-  });
-</script>
-
-<script>
-  // Newsletter: submit in place so the visitor sees the result on this page
-  const newsletter = document.getElementById('newsletter-form') as HTMLFormElement | null;
-  const newsletterStatus = document.getElementById('newsletter-status') as HTMLElement | null;
-
-  newsletter?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!newsletter.reportValidity()) return;
-
-    const submit = newsletter.querySelector<HTMLButtonElement>('button[type="submit"]');
-    const setStatus = (text: string, state: '' | 'success' | 'error') => {
-      if (!newsletterStatus) return;
-      newsletterStatus.textContent = text;
-      newsletterStatus.className = state ? `newsletter-status newsletter-status--${state}` : 'newsletter-status';
-    };
-
-    if (submit) submit.disabled = true;
-    setStatus('Subscribing...', '');
-    try {
-      const res = await fetch(newsletter.action, {
-        method: 'POST',
-        body: new FormData(newsletter),
-        headers: { Accept: 'application/json' },
-      });
-      if (!res.ok) throw new Error('Could not subscribe.');
-      newsletter.reset();
-      setStatus('Thanks! You are on the list.', 'success');
-    } catch {
-      setStatus('Could not subscribe. Check your connection and try again.', 'error');
-    } finally {
-      if (submit) submit.disabled = false;
-    }
-  });
-</script>
 
 <style>
   /* ── Hero ── */
@@ -437,15 +220,6 @@ const coreStack = [
     bottom: -10%;
     left: -5%;
   }
-  .hero-orb--3 {
-    width: 250px;
-    height: 250px;
-    background: var(--color-accent-2);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
   .hero-grid {
     position: absolute;
     inset: 0;
@@ -490,15 +264,6 @@ const coreStack = [
     box-shadow: 0 0 8px var(--color-success);
   }
 
-  .hero-greeting {
-    display: block;
-    font-size: var(--text-lg);
-    font-weight: 500;
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-1);
-    animation: fadeInUp 0.6s ease 0.1s both;
-  }
-
   .hero-name {
     font-size: clamp(var(--text-4xl), 6vw, var(--text-6xl));
     margin-bottom: var(--space-3);
@@ -515,12 +280,6 @@ const coreStack = [
     animation: fadeInUp 0.6s ease 0.3s both;
   }
 
-  .hero-cursor {
-    animation: typing-cursor 0.8s ease infinite;
-    color: var(--color-brand);
-    font-weight: 300;
-  }
-
   .hero-description {
     font-size: var(--text-lg);
     color: var(--color-text-muted);
@@ -530,26 +289,6 @@ const coreStack = [
     animation: fadeInUp 0.6s ease 0.4s both;
   }
 
-  .hero-proof-list {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-bottom: var(--space-8);
-    animation: fadeInUp 0.6s ease 0.45s both;
-  }
-
-  .hero-proof-list li {
-    font-size: var(--text-xs);
-    font-weight: 600;
-    color: var(--color-brand);
-    background: var(--color-brand-light);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    padding: var(--space-2) var(--space-3);
-    line-height: 1.3;
-  }
-
   .hero-actions {
     display: flex;
     gap: var(--space-4);
@@ -557,131 +296,28 @@ const coreStack = [
     animation: fadeInUp 0.6s ease 0.55s both;
   }
 
-  .hero-cta {
-    position: relative;
-    overflow: hidden;
+  /* ── Hero proof ── */
+  .hero-proof {
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+    animation: fadeInUp 0.6s ease 0.55s both;
   }
-  .hero-cta::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    transform: translateX(-100%);
-    opacity: 0;
-    transition: transform var(--transition-slow), opacity var(--transition);
+  .hero-proof li { border-bottom: 1px solid var(--color-border); }
+  .hero-proof a {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    color: var(--color-text);
   }
-  .hero-cta:hover::after,
-  .hero-cta:focus-visible::after {
-    opacity: 1;
-    transform: translateX(100%);
-  }
-
-  /* ── Hero terminal ── */
-  .hero-visual {
-    display: flex;
-    justify-content: center;
-    animation: fadeInRight 0.8s ease 0.4s both;
-  }
-
-  @keyframes fadeInRight {
-    from { opacity: 0; transform: translateX(30px); }
-    to   { opacity: 1; transform: translateX(0); }
-  }
-
-  .hero-terminal {
-    background: var(--color-code-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    width: 100%;
-    max-width: 440px;
-    box-shadow: var(--shadow-2xl);
-    transition: transform var(--transition-slow), box-shadow var(--transition-slow);
-  }
-  .hero-terminal:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-2xl), var(--shadow-glow);
-  }
-
-  .hero-terminal__bar {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-4);
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
-  .dot--red    { background: #ff5f57; }
-  .dot--yellow { background: #febc2e; }
-  .dot--green  { background: #28c840; }
-
-  .hero-terminal__title {
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero-terminal__body {
-    padding: var(--space-5);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    line-height: 1.9;
-  }
-
-  /* Terminal lines are plain text, not inline-code chips */
-  .hero-terminal__body code {
-    display: block;
-    background: none;
-    border: 0;
-    padding: 0;
-    font-size: inherit;
-    font-weight: 400;
-    color: inherit;
-  }
-
-  .t-prompt { color: var(--color-success); font-weight: 600; }
-  .t-cmd    { color: var(--color-brand); font-weight: 600; }
-  .t-flag   { color: var(--color-accent-text); }
-  .t-output { color: var(--color-text-muted); }
-  .t-cursor {
+  .hero-proof strong {
+    font-size: var(--text-4xl);
+    line-height: 1;
+    letter-spacing: -0.02em;
     color: var(--color-brand);
-    animation: typing-cursor 1s ease infinite;
   }
-
-  /* ── Scroll indicator ── */
-  .scroll-indicator {
-    position: absolute;
-    bottom: var(--space-8);
-    left: 50%;
-    transform: translateX(-50%);
-    animation: fadeIn 1s ease 1.5s both;
-  }
-
-  .scroll-indicator__mouse {
-    width: 24px;
-    height: 38px;
-    border: 2px solid var(--color-border);
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    padding-top: 6px;
-  }
-
-  .scroll-indicator__dot {
-    width: 3px;
-    height: 8px;
-    background: var(--color-brand);
-    border-radius: var(--radius-full);
-    animation: float 1.5s ease infinite;
-  }
+  .hero-proof a:hover > span { color: var(--color-brand); text-decoration: underline; }
 
   /* ── Stack strip ── */
   .stack-strip {
@@ -797,87 +433,14 @@ const coreStack = [
     text-align: center;
     padding-block: var(--space-20);
   }
-  .cta-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 72px;
-    height: 72px;
-    border-radius: var(--radius-2xl);
-    background: rgba(255, 255, 255, 0.22);
-    margin-bottom: var(--space-6);
-    color: var(--color-on-brand);
-  }
   .cta-block h2 {
     margin-bottom: var(--space-4);
     font-size: var(--text-3xl);
   }
   .cta-block > p { margin-bottom: var(--space-8); opacity: 0.97; font-size: var(--text-lg); }
 
-  .newsletter-form-row {
-    display: flex;
-    gap: var(--space-3);
-    max-width: 460px;
-    margin: 0 auto var(--space-4);
-  }
-
-  .newsletter-form-row input {
-    flex: 1;
-    padding: 0.85rem var(--space-5);
-    font-size: var(--text-base);
-    font-family: var(--font-sans);
-    background: rgba(255,255,255,0.24);
-    color: var(--color-on-brand);
-    border: 1.5px solid rgba(255,255,255,0.58);
-    border-radius: var(--radius-xl);
-    backdrop-filter: blur(8px);
-    transition:
-      border-color var(--transition),
-      background-color var(--transition),
-      box-shadow var(--transition),
-      color var(--transition);
-  }
-  .newsletter-form-row input::placeholder { color: var(--color-on-brand-muted); }
-  .newsletter-form-row input:focus {
-    border-color: var(--color-on-brand);
-    background: rgba(255,255,255,0.32);
-    box-shadow: 0 0 0 3px rgba(255,255,255,0.35);
-  }
-  .newsletter-btn {
-    background: var(--color-on-brand) !important;
-    color: var(--color-brand) !important;
-    border-color: var(--color-on-brand) !important;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .newsletter-btn:hover {
-    background: rgba(255,255,255,0.9) !important;
-    box-shadow: var(--shadow-lg) !important;
-  }
-
-  .rss-hint {
-    font-size: var(--text-sm);
-    opacity: 1;
-    margin: 0;
-  }
-  .rss-hint a { color: var(--color-on-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-
-  .newsletter-privacy {
-    margin-top: var(--space-4);
-    font-size: var(--text-xs);
-    line-height: 1.5;
-    opacity: 0.92;
-    max-width: 60ch;
-    margin-inline: auto;
-  }
-
-  .newsletter-status {
-    min-height: 1.25em;
-    margin-top: var(--space-3);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--color-on-brand);
-  }
+  .cta-btn { background: var(--color-on-brand); color: var(--color-brand); }
+  .cta-btn:hover { color: var(--color-brand-hover); box-shadow: var(--shadow-lg); }
 
   @media (max-width: 1024px) {
     .hero-orb {
@@ -885,44 +448,20 @@ const coreStack = [
       filter: blur(64px);
       opacity: 0.3;
     }
-
-    .hero-orb--3 {
-      display: none;
-    }
-
-    .scroll-indicator {
-      display: none;
-    }
   }
 
   /* ── Responsive ── */
   @media (max-width: 768px) {
     .hero {
-      padding: var(--space-16) 0 var(--space-12);
+      padding: var(--space-12) 0;
       min-height: auto;
     }
     .hero-inner {
-      grid-template-columns: 1fr;
-      gap: var(--space-8);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-10);
     }
-    .hero-visual { display: none; }
-    .scroll-indicator { display: none; }
-
-    .hero-name {
-      font-size: clamp(var(--text-3xl), 8vw, var(--text-5xl));
-    }
-
-    .hero-proof-list {
-      gap: var(--space-2);
-    }
-
-    .hero-proof-list li {
-      width: 100%;
-    }
-
-    .newsletter-form-row {
-      flex-direction: column;
-    }
+    .hero-proof a { grid-template-columns: 7rem 1fr; padding-block: var(--space-4); }
+    .hero-proof strong { font-size: var(--text-3xl); }
 
     .hero-actions > .btn {
       width: 100%;
@@ -938,31 +477,14 @@ const coreStack = [
 
   @media (prefers-reduced-motion: reduce) {
     .hero-badge-label,
-    .hero-greeting,
+    .hero-badge-dot,
     .hero-name,
     .hero-tagline,
     .hero-description,
-    .hero-proof-list,
     .hero-actions,
-    .hero-visual,
-    .scroll-indicator {
+    .hero-proof,
+    .hero-orb {
       animation: none;
-    }
-
-    .hero-orb,
-    .hero-badge-dot,
-    .hero-cursor,
-    .t-cursor,
-    .scroll-indicator__dot {
-      animation: none;
-    }
-
-    .hero-cta::after {
-      display: none;
-    }
-
-    .hero-terminal:hover {
-      transform: none;
     }
   }
 </style>

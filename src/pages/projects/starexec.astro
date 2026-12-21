@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+
+const repo = 'https://github.com/StarExecMiami/StarExec';
+const pr = (n: number) => `${repo}/pull/${n}`;
+
+const metrics = [
+  { value: '2,200+', label: 'commits', href: `${repo}/commits/containerised?author=AndresCdo` },
+  { value: '300+',   label: 'merged pull requests', href: `${repo}/pulls?q=is%3Apr+is%3Amerged+author%3AAndresCdo` },
+  { value: '61',     label: 'legacy tables covered by the staging ETL', href: pr(507) },
+];
+
+const work = [
+  {
+    title: 'Releases that can be stopped or rolled back',
+    problem: 'A container image reaching production should be the same one that was tested, and a bad release should be easy to undo.',
+    action: 'I built a pipeline that publishes an image by its immutable digest, deploys that digest to staging and runs a real job as a smoke test. Production waits for manual approval, takes a database backup first, and rolls back if the Helm upgrade fails.',
+    prs: [544, 545, 550],
+  },
+  {
+    title: 'Uploads treated as hostile input',
+    problem: 'XML and archive uploads were extracted in directories shared with the job runners, using names supplied by the client.',
+    action: 'Each upload now gets its own private directory, with limits on compression ratio and checks on ownership and mounts. If the staging area is not configured, the upload is refused. Related fixes added CSRF checks to REST changes and encoded output in pages and tables.',
+    prs: [498, 503, 512],
+  },
+  {
+    title: 'A current baseline for a legacy web app',
+    problem: 'The application depended on outdated libraries and shipped its own copies of APIs that Tomcat already provides.',
+    action: 'I set a baseline of Java 17 and Tomcat 9.0.124, removed the duplicated APIs, replaced ESAPI and AntiSamy with the OWASP Java Encoder, and removed a class-wide lock around database connections. jQuery, jsTree and DataTables followed in separate pull requests.',
+    prs: [530, 524, 535],
+  },
+  {
+    title: 'A safe path for legacy data',
+    problem: 'Data from the old MariaDB deployment had to reach a PostgreSQL staging database without changing the source.',
+    action: 'I wrote a read-only streaming ETL that loads 61 tables in foreign-key order, handles two circular references and validates the result after loading.',
+    prs: [507],
+  },
+];
+---
+
+<BaseLayout
+  title="StarExec case study"
+  description="How Andres Caicedo is moving StarExec, a legacy Java research platform, to containers: gated releases, upload hardening, a stack upgrade and a data migration tool."
+  schema={{
+    '@type': 'TechArticle',
+    headline: 'StarExec: moving a legacy research platform to containers',
+    url: 'https://andrescdo.github.io/projects/starexec/',
+    inLanguage: 'en',
+    author: { '@type': 'Person', name: site.name },
+  }}
+>
+  <article class="wrapper case">
+    <header class="case-header">
+      <p class="case-label">Case study · Feb 2025 – Present</p>
+      <h1>Moving a legacy research platform to containers</h1>
+      <p class="case-lead">
+        StarExec lets researchers run and compare automated reasoning tools on shared compute nodes.
+        I work on it as a remote contract engineer, from the container images up to the user interface.
+      </p>
+    </header>
+
+    <ul class="case-metrics" role="list">
+      {metrics.map(m => (
+        <li>
+          <a href={m.href} target="_blank" rel="noopener noreferrer">
+            <strong>{m.value}</strong>
+            <span>{m.label}<span class="sr-only"> (opens in new tab)</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="case-note">Counts from GitHub, December 2026. Each number links to its source.</p>
+
+    <div class="case-body">
+      {work.map(item => (
+        <section class="case-item">
+          <h2>{item.title}</h2>
+          <div>
+            <p><strong>Problem.</strong> {item.problem}</p>
+            <p><strong>What I did.</strong> {item.action}</p>
+            <p class="case-prs">
+              Pull requests:
+              {item.prs.map(n => (
+                <a href={pr(n)} target="_blank" rel="noopener noreferrer">#{n}<span class="sr-only"> (opens in new tab)</span></a>
+              ))}
+            </p>
+          </div>
+        </section>
+      ))}
+
+      <section class="case-item">
+        <h2>How I work</h2>
+        <div>
+          <p>
+            I use AI coding agents, and I am responsible for what gets merged. Changes go through
+            human review, automated tests and CI, and the pull requests record the commands used to check them.
+          </p>
+          <p>
+            For one bug from start to finish, read{' '}
+            <a href="/blog/the-jar-that-passed-ci/">The jar that passed CI and could not start</a>.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="case-footer">
+      <a class="btn btn--primary btn--lg" href={site.hireUrl}>Contact me about a role</a>
+      <a class="btn btn--outline btn--lg" href="/resume/">View resume</a>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .case { padding-block: var(--space-16); }
+  .case-header { max-width: 46rem; margin-bottom: var(--space-10); }
+  .case-header h1 { margin-bottom: var(--space-5); text-wrap: balance; }
+  .case-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-brand);
+    margin-bottom: var(--space-3);
+  }
+  .case-lead { font-size: var(--text-lg); color: var(--color-text-muted); }
+
+  .case-metrics {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-block: 1px solid var(--color-border);
+  }
+  .case-metrics a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-6) var(--space-4) var(--space-6) 0;
+    color: var(--color-text-muted);
+  }
+  .case-metrics strong { font-size: var(--text-4xl); line-height: 1; color: var(--color-brand); }
+  .case-metrics a:hover > span { color: var(--color-brand); text-decoration: underline; }
+  .case-note { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
+
+  .case-body { margin-top: var(--space-12); }
+  .case-item {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-10);
+    padding-block: var(--space-10);
+    border-top: 1px solid var(--color-border);
+  }
+  .case-item h2 { font-size: var(--text-2xl); text-wrap: balance; }
+  .case-item p a { text-decoration: underline; text-underline-offset: 3px; }
+  .case-prs { font-size: var(--text-sm); color: var(--color-text-muted); }
+  .case-prs a { margin-left: var(--space-3); font-family: var(--font-mono); }
+
+  .case-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding-top: var(--space-10);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 768px) {
+    .case-metrics { grid-template-columns: 1fr; }
+    .case-metrics a { padding-block: var(--space-4); }
+    .case-metrics li + li { border-top: 1px solid var(--color-border); }
+    .case-item { grid-template-columns: 1fr; gap: var(--space-4); }
+  }
+</style>
