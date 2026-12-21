@@ -2,7 +2,7 @@ import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 
 export async function GET(context) {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
 
   // Sort newest first
   const sorted = posts.sort(
@@ -10,7 +10,7 @@ export async function GET(context) {
   );
 
   return rss({
-    title:       'Andres Caicedo — DevOps & Platform Engineering Blog',
+    title:       'Andres Caicedo — Engineering Blog',
     description: 'Practical notes on CI/CD pipelines, Linux operations, and Python automation.',
     site:        context.site,
     items: sorted.map((post) => ({
