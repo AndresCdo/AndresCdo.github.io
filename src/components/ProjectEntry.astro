@@ -16,7 +16,7 @@ const linkAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : 
 <article class:list={['entry', { 'entry--lead': lead }]}>
   <div class="entry__head">
     <h3 class="entry__title">
-      <a href={project.url} {...linkAttrs}>{project.title}{external && <NewTabHint />}</a>
+      <a href={project.url} {...linkAttrs}>{project.title}<span class="sr-only">: {project.cta}</span>{external && <NewTabHint />}</a>
     </h3>
     <p class="entry__kind meta">{project.category}</p>
   </div>
@@ -25,11 +25,8 @@ const linkAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : 
     {project.tech.map(t => <li>{t}</li>)}
   </ul>
   <p class="entry__links">
-    <a
-      href={project.url}
-      {...linkAttrs}
-      aria-label={`${project.cta}: ${project.title}${external ? ' (opens in new tab)' : ''}`}
-    >{project.cta}</a>
+    {/* Same destination as the title: kept for pointer users, skipped by keyboard and screen readers */}
+    <a href={project.url} {...linkAttrs} tabindex="-1" aria-hidden="true">{project.cta}</a>
     {project.links?.map(link => (
       <a href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<NewTabHint /></a>
     ))}
