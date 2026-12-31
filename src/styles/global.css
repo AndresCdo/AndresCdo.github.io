@@ -3,7 +3,8 @@
 
    Visual language: a technical record. Ink on paper, one grotesque family with
    its monospace companion, hairline rules and a single highlighter colour.
-   The highlighter has three jobs only: marking evidence, hover and focus.
+   The highlighter marks evidence, hover, focus and selection. It is never used
+   for section backgrounds, borders or decoration.
    ───────────────────────────────────────────────────────────────────────────── */
 
 /* ── Design tokens ─────────────────────────────────────────────────────────── */
@@ -443,7 +444,15 @@ pre.astro-code { background-color: var(--color-code-bg) !important; }
 .link-list { list-style: none; }
 .link-list > li { padding-block: var(--space-2); }
 .link-list > li > :first-child { grid-column: span 2; }
-.link-list a { grid-column: 3 / -1; justify-self: start; padding-block: var(--space-1); }
+.link-list a {
+  grid-column: 3 / -1;
+  justify-self: start;
+  padding-block: var(--space-1);
+  overflow-wrap: anywhere;
+}
+/* Label above the link, for columns too narrow to hold both side by side */
+.link-list--stacked > li > :first-child,
+.link-list--stacked a { grid-column: 1 / -1; }
 
 /* ── Forms ─────────────────────────────────────────────────────────────────── */
 .form-group {
@@ -505,9 +514,12 @@ pre.astro-code { background-color: var(--color-code-bg) !important; }
   border-color: var(--color-mark);
 }
 .code-copy-btn:focus-visible { outline-color: var(--color-mark); }
-.code-copy-btn--error {
+/* Doubled class: a failed copy must not look like a successful one while the
+   button is still hovered or focused */
+.code-copy-btn.code-copy-btn--error {
   background: var(--color-inverse-text);
   color: var(--color-inverse-bg);
+  border-color: var(--color-inverse-text);
 }
 
 /* ── Skip link ─────────────────────────────────────────────────────────────── */

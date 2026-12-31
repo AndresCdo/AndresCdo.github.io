@@ -316,6 +316,10 @@ const isActive = (href: string) =>
   .nav-hamburger.is-active .hamburger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav-hamburger.is-active .hamburger-line:nth-child(2) { opacity: 0; }
   .nav-hamburger.is-active .hamburger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  /* Forced-colors mode replaces author backgrounds, which would erase the lines */
+  @media (forced-colors: active) {
+    .hamburger-line { background: ButtonText; }
+  }
 
   /* ── Mobile drawer ── */
   .mobile-drawer {

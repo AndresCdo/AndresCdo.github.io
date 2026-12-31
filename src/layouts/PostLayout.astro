@@ -113,8 +113,10 @@ const postSchema = {
     margin-bottom: var(--space-5);
   }
 
-  /* An empty item (reading time before the script runs) takes no room and no separator */
+  /* Reading time is filled in by script. Until then its item takes no room, and
+     when it is the last item the one before it drops its separator */
   .post-header__meta li:empty { display: none; }
+  .post-header__meta li:has(+ li:empty:last-child)::after { content: none; }
 
   .post-footer {
     display: flex;

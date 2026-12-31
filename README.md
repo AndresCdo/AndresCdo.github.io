@@ -18,7 +18,7 @@ Portfolio, resume and technical blog of Andres Caicedo, full-stack and DevOps en
 | Package manager | pnpm |
 | Deploy | GitHub Pages via GitHub Actions |
 | Forms | Formspree |
-| Syntax highlighting | Shiki (`github-dark` theme) |
+| Syntax highlighting | Shiki (`github-dark-default` theme) |
 
 ---
 
@@ -134,13 +134,16 @@ the public source that backs it. These rules keep it that way.
   Fonts during the build and serves them from the site, so `pnpm build` needs
   network access and visitors make no third-party font requests.
 - **Colour.** Paper, ink and one highlighter yellow (`--color-mark`). The yellow
-  has three jobs only: marking evidence figures, hover and focus. It is not a
-  background, border or decoration colour. Tokens sit at the top of
-  `src/styles/global.css`, with the dark set under `[data-theme='dark']`.
+  marks evidence figures, hover, focus and text selection, and is the ground of
+  the site icon. It is not used for section backgrounds, borders or decoration.
+  Tokens sit at the top of `src/styles/global.css`, with the dark set under
+  `[data-theme='dark']`.
 - **Layout.** Every multi-column block sits on the same twelve columns. A section
   is a ruled row (`.record`) with its label in the first three columns. Projects
   and posts are rows separated by hairlines, not cards.
-- **Motion.** Short colour transitions on hover and focus, nothing else. Content
+- **Motion.** Colour transitions on hover and focus, the mobile menu sliding in
+  and smooth scrolling for in-page links, all switched off under
+  `prefers-reduced-motion`. No scroll-triggered or looping animation: content
   never waits for JavaScript or scrolling to become visible.
 - **Not used.** Gradients, shadows, blur, pill badges, decorative icons and emoji.
 
