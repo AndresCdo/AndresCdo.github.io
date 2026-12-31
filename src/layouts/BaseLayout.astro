@@ -10,6 +10,8 @@ interface Props {
   description?: string;
   ogImage?:    string;
   noindex?:    boolean;
+  /** ISO date of a blog post. Marks the page as an article for link previews. */
+  publishedTime?: string;
   schema?:     Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -18,6 +20,7 @@ const {
   description = site.description,
   ogImage = '/og-default.png',
   noindex = false,
+  publishedTime,
   schema,
 } = Astro.props;
 
@@ -48,7 +51,7 @@ const siteSchemaGraph = {
       name: 'Andres Caicedo',
       url: siteURL,
       inLanguage: 'en',
-      description,
+      description: site.description,
       author: {
         '@id': personId,
       },
@@ -117,12 +120,13 @@ const pageSchemaJson = JSON.stringify(pageSchemaGraph);
   {noindex && <meta name="robots" content="noindex,nofollow" />}
 
   <!-- Open Graph -->
-  <meta property="og:type"        content="website" />
+  <meta property="og:type"        content={publishedTime ? 'article' : 'website'} />
   <meta property="og:url"         content={canonicalURL} />
   <meta property="og:title"       content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:image"       content={new URL(ogImage, Astro.site)} />
   <meta property="og:locale"      content="en_US" />
+  {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />

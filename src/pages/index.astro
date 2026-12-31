@@ -4,6 +4,7 @@ import ProjectEntry from '../components/ProjectEntry.astro';
 import NewTabHint from '../components/NewTabHint.astro';
 import { featuredProjects } from '../data/projects';
 import { publication } from '../data/experience';
+import { starexec } from '../data/evidence';
 import { site } from '../data/site';
 import { getCollection } from 'astro:content';
 
@@ -16,8 +17,8 @@ const coreStack = ['Java', 'Python', 'Docker', 'Kubernetes', 'GitHub Actions', '
 
 // Every figure names the place where a visitor can count it again
 const proof = [
-  { value: '2,200+', label: 'commits to StarExec',      source: 'Commit history on GitHub', href: 'https://github.com/StarExecMiami/StarExec/commits/containerised?author=AndresCdo' },
-  { value: '300+',   label: 'merged pull requests',     source: 'Pull requests on GitHub',  href: 'https://github.com/StarExecMiami/StarExec/pulls?q=is%3Apr+is%3Amerged+author%3AAndresCdo' },
+  { ...starexec.commits,            label: 'commits to StarExec' },
+  { ...starexec.mergedPullRequests, label: 'merged pull requests' },
   { value: '1',      label: 'arXiv paper as co-author', source: 'arXiv:2612.04686',         href: publication.url },
 ];
 ---

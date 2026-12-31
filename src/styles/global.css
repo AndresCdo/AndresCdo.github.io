@@ -63,7 +63,7 @@
 
   /* Layout */
   --max-width:       72rem;
-  --max-width-prose: 68ch;
+  --max-width-prose: 60ch;
   --header-height:   3.75rem;
   --gutter:          var(--space-6); /* gap between the twelve layout columns */
 

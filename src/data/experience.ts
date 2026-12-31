@@ -1,3 +1,5 @@
+import { starexec } from './evidence';
+
 export interface Role {
   title:      string;
   org:        string;
@@ -14,7 +16,7 @@ export const experience: Role[] = [
     place:  'Colombia',
     period: 'Feb 2025 – Present',
     highlights: [
-      'Main contributor to the containerised branch: 2,200+ commits and 300+ merged pull requests, all public.',
+      `Main contributor to the containerised branch: ${starexec.commits.value} commits and ${starexec.mergedPullRequests.value} merged pull requests, all public.`,
       'Maintain the Docker, Podman and Helm packaging of a legacy Java/Tomcat application.',
       'Built the GitHub Actions path from tested image to staging, smoke test, manual approval and production.',
       'Modernized the web stack (Java 17, Tomcat 9, DataTables 2, Sass modules) and hardened uploads, CSRF checks and output encoding.',

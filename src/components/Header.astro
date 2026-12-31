@@ -131,6 +131,7 @@ const isActive = (href: string) =>
     const mainContent = document.getElementById('main-content');
     const siteFooter = document.querySelector('footer');
     const desktopNav = document.getElementById('nav-menu');
+    const logo = document.querySelector<HTMLElement>('.site-logo');
     let lastFocusedElement: HTMLElement | null = null;
 
     function getFocusableInDrawer() {
@@ -156,11 +157,11 @@ const isActive = (href: string) =>
         const firstFocusable = focusable[0] ?? panelEl;
         window.requestAnimationFrame(() => firstFocusable.focus());
       } else {
-        if (lastFocusedElement) {
-          lastFocusedElement.focus();
-        } else {
-          toggleBtn.focus();
-        }
+        // The menu button is hidden once the layout switches to the desktop bar.
+        // Focusing it then would drop focus, so fall back to the wordmark.
+        const target = lastFocusedElement ?? toggleBtn;
+        const visible = target.getClientRects().length > 0;
+        (visible ? target : logo)?.focus();
       }
     }
 
@@ -194,8 +195,8 @@ const isActive = (href: string) =>
       }
 
       if (e.key === 'Tab') {
-        const focusable = getFocusableInDrawer();
-        if (focusable.length === 0) return;
+        // The menu button closes the drawer, so it belongs in the cycle with the links
+        const focusable = [toggleBtn, ...getFocusableInDrawer()];
 
         const first = focusable[0]!;
         const last = focusable[focusable.length - 1]!;
@@ -393,5 +394,12 @@ const isActive = (href: string) =>
 
   @media (min-width: 769px) {
     .mobile-drawer { display: none; }
+  }
+
+  /* Without scripting neither button can work. Hide both and keep the links in
+     the bar, which scrolls sideways when it runs out of room. */
+  @media (scripting: none) {
+    .header-controls { display: none; }
+    .site-nav { display: block; min-width: 0; overflow-x: auto; }
   }
 </style>

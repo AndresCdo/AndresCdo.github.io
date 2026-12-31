@@ -2,13 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewTabHint from '../../components/NewTabHint.astro';
 import { site } from '../../data/site';
+import { starexec } from '../../data/evidence';
 
-const repo = 'https://github.com/StarExecMiami/StarExec';
+const repo = starexec.repo;
 const pr = (n: number) => `${repo}/pull/${n}`;
 
 const metrics = [
-  { value: '2,200+', label: 'commits',                                  source: 'Commit history on GitHub', href: `${repo}/commits/containerised?author=AndresCdo` },
-  { value: '300+',   label: 'merged pull requests',                     source: 'Pull requests on GitHub',  href: `${repo}/pulls?q=is%3Apr+is%3Amerged+author%3AAndresCdo` },
+  { ...starexec.commits,            label: 'commits' },
+  { ...starexec.mergedPullRequests, label: 'merged pull requests' },
   { value: '61',     label: 'legacy tables covered by the staging ETL', source: 'Pull request #507',        href: pr(507) },
 ];
 
@@ -74,7 +75,7 @@ const work = [
     </header>
 
     <section class="case-metrics" aria-labelledby="metrics-caption">
-      <p class="meta" id="metrics-caption">Counts from GitHub, December 2026. Each figure names its source.</p>
+      <p class="meta" id="metrics-caption">Counts from GitHub, {starexec.countedOn}.</p>
       <ul class="ledger" role="list">
         {metrics.map(m => (
           <li>
@@ -114,7 +115,7 @@ const work = [
                   </li>
                 ))}
               </ol>
-              <figcaption class="meta">The release path described above, in order.</figcaption>
+              <figcaption class="meta">Release path, from tested image to production.</figcaption>
             </figure>
           )}
         </section>
