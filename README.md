@@ -134,13 +134,18 @@ the public source that backs it. These rules keep it that way.
   Fonts during the build and serves them from the site, so `pnpm build` needs
   network access and visitors make no third-party font requests.
 - **Colour.** Paper, ink and one highlighter yellow (`--color-mark`). The yellow
-  marks evidence figures, hover, focus and text selection, and is the ground of
-  the site icon. It is not used for section backgrounds, borders or decoration.
-  Tokens sit at the top of `src/styles/global.css`, with the dark set under
-  `[data-theme='dark']`.
-- **Layout.** Every multi-column block sits on the same twelve columns. A section
-  is a ruled row (`.record`) with its label in the first three columns. Projects
-  and posts are rows separated by hairlines, not cards.
+  marks evidence figures, the hover and focus state of links and buttons
+  (fill, and the outline or border that goes with it), a completed code copy
+  and text selection, and is the ground of the site icon. Nothing is yellow at
+  rest except those figures and the icon: no section backgrounds, rules or
+  decoration. Tokens sit at the top of `src/styles/global.css`, with the dark
+  set under `[data-theme='dark']`.
+- **Layout.** Page sections share one twelve-column grid. A section is a ruled
+  row (`.record`) with its label in the first three columns, and the rows inside
+  it repeat the columns it spans. Projects and posts are rows separated by
+  hairlines, not cards. Three things divide their own box instead: the paired
+  form fields on the contact page, the six-stage release path in the case
+  study, and the resume, which is a single narrow column laid out for print.
 - **Motion.** Colour transitions on hover and focus, the mobile menu sliding in
   and smooth scrolling for in-page links, all switched off under
   `prefers-reduced-motion`. No scroll-triggered or looping animation: content
