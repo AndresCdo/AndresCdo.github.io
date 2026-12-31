@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // https://docs.astro.build/en/reference/configuration-reference/
@@ -11,9 +11,32 @@ export default defineConfig({
     sitemap(),
   ],
 
+  // Downloaded at build time and served from this site: no third-party font
+  // requests at runtime. Each family is exposed as the CSS variable named here.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Chivo',
+      cssVariable: '--font-chivo',
+      weights: ['100 900'],
+      styles: ['normal', 'italic'],
+      subsets: ['latin'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Chivo Mono',
+      cssVariable: '--font-chivo-mono',
+      weights: ['100 900'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['ui-monospace', 'monospace'],
+    },
+  ],
+
   markdown: {
     shikiConfig: {
-      theme: 'github-dark',
+      theme: 'github-dark-default',
       wrap: true,
     },
   },

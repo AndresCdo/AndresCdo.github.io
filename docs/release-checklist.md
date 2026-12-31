@@ -34,7 +34,7 @@ Use this checklist before publishing updates to production.
 
 ## 5) Final manual QA
 
-- [ ] Review homepage hero and project cards on mobile viewport.
+- [ ] Review homepage hero and project entries on mobile viewport.
 - [ ] Validate dark/light theme toggle and readability.
 - [ ] Verify 404 page and key call-to-action paths.
 - [ ] Confirm all claims still reflect current work status.

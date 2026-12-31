@@ -1,0 +1,37 @@
+---
+import type { Project } from '../data/projects';
+import NewTabHint from './NewTabHint.astro';
+
+interface Props {
+  project: Project;
+  /** Gives the entry a larger title. Use it for the first item of a list at most. */
+  lead?:   boolean;
+}
+
+const { project, lead = false } = Astro.props;
+const external = /^https?:\/\//.test(project.url);
+const linkAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<article class:list={['entry', { 'entry--lead': lead }]}>
+  <div class="entry__head">
+    <h3 class="entry__title">
+      <a href={project.url} {...linkAttrs}>{project.title}{external && <NewTabHint />}</a>
+    </h3>
+    <p class="entry__kind meta">{project.category}</p>
+  </div>
+  <p class="entry__description">{project.description}</p>
+  <ul class="entry__tech meta dot-list" aria-label="Technologies used">
+    {project.tech.map(t => <li>{t}</li>)}
+  </ul>
+  <p class="entry__links">
+    <a
+      href={project.url}
+      {...linkAttrs}
+      aria-label={`${project.cta}: ${project.title}${external ? ' (opens in new tab)' : ''}`}
+    >{project.cta}</a>
+    {project.links?.map(link => (
+      <a href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<NewTabHint /></a>
+    ))}
+  </p>
+</article>

@@ -10,4 +10,6 @@ export const site = {
   linkedin:    'https://www.linkedin.com/in/andrescdo/',
   twitter:     'https://twitter.com/AndresCdo',
   hireUrl:     '/contact/?subject=Job%20opportunity',
+  /** Browser UI colour per theme. Keep in step with --color-bg in global.css. */
+  themeColor:  { light: '#f6f6f3', dark: '#131310' },
 } as const;
