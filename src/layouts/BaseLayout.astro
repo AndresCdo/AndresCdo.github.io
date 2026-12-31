@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import { site } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -87,16 +88,25 @@ const pageSchemaJson = JSON.stringify(pageSchemaGraph);
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+  <!-- Browser UI colour. The script below switches it to match the active theme -->
+  <meta
+    name="theme-color"
+    content={site.themeColor.light}
+    data-light={site.themeColor.light}
+    data-dark={site.themeColor.dark}
+  />
+  <meta name="color-scheme" content="light dark" />
+
   <!-- ── Theme flash prevention — must run BEFORE any rendering ── -->
   <script is:inline>
     (function () {
-      // Lets CSS hide scroll-reveal content only when JavaScript can reveal it
-      document.documentElement.classList.add('js');
       var THEME_KEY = 'preferred-theme';
       var saved;
       try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
       var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.setAttribute('content', themeColor.getAttribute('data-' + theme));
     })();
   </script>
 
@@ -105,10 +115,6 @@ const pageSchemaJson = JSON.stringify(pageSchemaGraph);
   <meta name="author"       content="Andres Caicedo" />
   <link rel="canonical"     href={canonicalURL} />
   {noindex && <meta name="robots" content="noindex,nofollow" />}
-
-  <!-- Theme color for mobile browsers -->
-  <meta name="theme-color" content="#5b5ce2" />
-  <meta name="color-scheme" content="light dark" />
 
   <!-- Open Graph -->
   <meta property="og:type"        content="website" />
@@ -139,13 +145,9 @@ const pageSchemaJson = JSON.stringify(pageSchemaGraph);
 
   <script type="application/ld+json" is:inline set:html={pageSchemaJson}></script>
 
-  <!-- Preconnect for Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
-  />
+  <!-- Self-hosted fonts (configured in astro.config.mjs). Only the text face is preloaded -->
+  <Font cssVariable="--font-chivo" preload={[{ style: 'normal' }]} />
+  <Font cssVariable="--font-chivo-mono" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -161,9 +163,6 @@ const pageSchemaJson = JSON.stringify(pageSchemaGraph);
   <!-- Global interactive behaviour -->
   <script>
     // ── Code copy buttons ────────────────────────────────────────────────────
-    const COPY_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-    const DONE_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-
     document.querySelectorAll('pre').forEach((pre) => {
       const code = pre.querySelector('code');
       if (!code) return;
@@ -176,7 +175,7 @@ const pageSchemaJson = JSON.stringify(pageSchemaGraph);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'code-copy-btn';
-      btn.innerHTML = `${COPY_ICON} Copy`;
+      btn.textContent = 'Copy';
       btn.setAttribute('aria-label', 'Copy code to clipboard');
       wrapper.appendChild(btn);
 
@@ -186,12 +185,12 @@ const pageSchemaJson = JSON.stringify(pageSchemaGraph);
       status.setAttribute('role', 'status');
       wrapper.appendChild(status);
 
-      const showResult = (label: string, icon: string, modifier: string, announcement: string) => {
-        btn.innerHTML = `${icon} ${label}`;
+      const showResult = (label: string, modifier: string, announcement: string) => {
+        btn.textContent = label;
         btn.classList.add(modifier);
         status.textContent = announcement;
         window.setTimeout(() => {
-          btn.innerHTML = `${COPY_ICON} Copy`;
+          btn.textContent = 'Copy';
           btn.classList.remove(modifier);
           status.textContent = '';
         }, 2000);
@@ -201,31 +200,12 @@ const pageSchemaJson = JSON.stringify(pageSchemaGraph);
         try {
           if (!navigator.clipboard) throw new Error('Clipboard API unavailable');
           await navigator.clipboard.writeText(code.innerText);
-          showResult('Copied!', DONE_ICON, 'code-copy-btn--copied', 'Code copied to clipboard');
+          showResult('Copied', 'code-copy-btn--copied', 'Code copied to clipboard');
         } catch {
-          showResult('Copy failed', COPY_ICON, 'code-copy-btn--error', 'Copy failed. Select the code and copy it manually.');
+          showResult('Copy failed', 'code-copy-btn--error', 'Copy failed. Select the code and copy it manually.');
         }
       });
     });
-
-    // ── Scroll animation observer (global) ───────────────────────────────────
-    const animatedEls = document.querySelectorAll<HTMLElement>('.animate-on-scroll');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      animatedEls.forEach((el) => el.classList.add('is-visible'));
-    } else {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
-
-      animatedEls.forEach(el => observer.observe(el));
-    }
   </script>
 </body>
 </html>

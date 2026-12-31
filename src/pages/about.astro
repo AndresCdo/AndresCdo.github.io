@@ -1,10 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NewTabHint from '../components/NewTabHint.astro';
 import { site } from '../data/site';
 import { skills } from '../data/skills';
 import { experience, education, publication } from '../data/experience';
-import SystemIcon from '../components/SystemIcon.astro';
 
+const profiles = [
+  { label: 'GitHub',      handle: 'github.com/AndresCdo',      href: site.github },
+  { label: 'LinkedIn',    handle: 'linkedin.com/in/andrescdo', href: site.linkedin },
+  { label: 'Twitter / X', handle: '@AndresCdo',                href: site.twitter },
+];
 ---
 
 <BaseLayout
@@ -23,415 +28,138 @@ import SystemIcon from '../components/SystemIcon.astro';
     },
   }}
 >
-  <div class="wrapper page-content">
+  <div class="wrapper">
 
-    <!-- Hero -->
-    <section class="about-hero animate-on-scroll">
-      <div class="about-hero-content">
-        <div class="about-avatar" aria-hidden="true">
-          <div class="about-avatar__ring"></div>
-          <div class="about-avatar__inner">
-            <svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="32" height="32" rx="8" fill="url(#about-logo-gradient)"/>
-              <path d="M8 22L14 10H18L24 22" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M10.5 18H21.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-                <defs>
-                  <linearGradient id="about-logo-gradient" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#5b5ce2"/>
-                    <stop offset="0.5" stop-color="#06b6d4"/>
-                    <stop offset="1" stop-color="#8b5cf6"/>
-                  </linearGradient>
-                </defs>
-            </svg>
-          </div>
-        </div>
-        <div class="about-hero-text">
-          <p class="about-label">About Me</p>
-          <h1>Hi, I'm <span class="gradient-text">Andres Caicedo</span></h1>
-          <p class="about-tagline">{site.role}</p>
-          <p class="about-bio">
-            I started in DevOps in 2021 and now work across the whole stack, from Linux servers and
-            release pipelines to Java back ends and the pages people use.
-          </p>
-          <p class="about-bio">
-            I am also studying Computer Science at Universidad Nacional de Colombia, where I contribute
-            to open-source research tools. Before that I studied physics
-            and electrical engineering at Universidad del Valle.
-          </p>
-          <div class="about-cta">
-            <a class="btn btn--primary" href="/projects/">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              See My Projects
-            </a>
-            <a class="btn btn--outline" href="/contact/">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              Get in Touch
-            </a>
-          </div>
-        </div>
+    <header class="page-header">
+      <p class="meta about-id">{site.name} · {site.role}</p>
+      <h1>About</h1>
+      <div class="page-lead">
+        <p>
+          I started in DevOps in 2021 and now work across the whole stack, from Linux servers and
+          release pipelines to Java back ends and the pages people use.
+        </p>
+        <p>
+          I am also studying Computer Science at Universidad Nacional de Colombia, where I contribute
+          to open-source research tools. Before that I studied physics
+          and electrical engineering at Universidad del Valle.
+        </p>
       </div>
-    </section>
+      <div class="page-actions">
+        <a class="btn" href="/projects/">See my projects</a>
+        <a class="btn btn--outline" href="/contact/">Get in touch</a>
+      </div>
+    </header>
 
-    <!-- Journey -->
-    <section class="about-section animate-on-scroll">
-      <div class="about-section__header">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <h2>Experience</h2>
-      </div>
-      <div class="timeline">
-        {experience.map((exp, i) => (
-          <div class="timeline-item animate-on-scroll" style={`--delay: ${i * 0.15}s`}>
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-content">
-              <span class="timeline-period">{exp.period}</span>
-              <h3 class="timeline-title">{exp.title}</h3>
-              <p class="timeline-org">{exp.org} · {exp.place}</p>
-              <ul class="timeline-desc">{exp.highlights.map(h => <li>{h}</li>)}</ul>
-              {exp.link && <a class="timeline-link" href={exp.link.href}>{exp.link.label}</a>}
+    <!-- Experience -->
+    <section class="record" aria-labelledby="experience-heading">
+      <header class="record__head">
+        <h2 id="experience-heading">Experience</h2>
+        <a href="/resume/">Resume</a>
+      </header>
+      <div>
+        {experience.map(exp => (
+          <article class="role">
+            <p class="meta role__period">{exp.period}</p>
+            <div>
+              <h3 class="role__title">{exp.title}</h3>
+              <p class="role__org">{exp.org} · {exp.place}</p>
+              <ul class="role__highlights">{exp.highlights.map(h => <li>{h}</li>)}</ul>
+              {exp.link && <p class="role__link"><a href={exp.link.href}>{exp.link.label}</a></p>}
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
 
     <!-- Publication and education -->
-    <section class="about-section animate-on-scroll">
-      <div class="about-section__header">
-        <h2>Publication and education</h2>
-      </div>
-      <div class="about-list">
-        <div>
-          <h3><a href={publication.url} target="_blank" rel="noopener noreferrer">{publication.title}<span class="sr-only"> (opens in new tab)</span></a></h3>
-          <p>{publication.venue}. {publication.note}</p>
-        </div>
-        {education.map(item => (
+    <section class="record" aria-labelledby="education-heading">
+      <header class="record__head">
+        <h2 id="education-heading">Publication and education</h2>
+      </header>
+      <div>
+        <article class="role">
+          <p class="meta role__period">{publication.venue}</p>
           <div>
-            <h3>{item.title}</h3>
-            <p>{item.org} · {item.period}</p>
+            <h3 class="role__title">
+              <a href={publication.url} target="_blank" rel="noopener noreferrer">{publication.title}<NewTabHint /></a>
+            </h3>
+            <p class="role__org">{publication.note}</p>
           </div>
+        </article>
+        {education.map(item => (
+          <article class="role">
+            <p class="meta role__period">{item.period}</p>
+            <div>
+              <h3 class="role__title">{item.title}</h3>
+              <p class="role__org">{item.org}</p>
+            </div>
+          </article>
         ))}
       </div>
     </section>
 
-    <!-- Skills grid -->
-    <section class="about-section animate-on-scroll">
-      <div class="about-section__header">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <h2>Skills & Technologies</h2>
-      </div>
-      <div class="skills-grid">
-        {skills.map((group, i) => (
-          <div class="skill-group animate-on-scroll" style={`--delay: ${i * 0.08}s`}>
-            <h3 class="skill-group-title">
-              <SystemIcon name={group.icon} class="skill-group-icon" size={16} />
-              {group.category}
-            </h3>
-            <ul class="tech-stack">
-              {group.items.map(item => <li class="tech-badge">{item}</li>)}
-            </ul>
-          </div>
+    <!-- Skills -->
+    <section class="record" id="skills" aria-labelledby="skills-heading">
+      <header class="record__head">
+        <h2 id="skills-heading">Skills and technologies</h2>
+      </header>
+      <dl class="spec">
+        {skills.map(group => (
+          <div><dt>{group.category}</dt><dd>{group.items.join(', ')}</dd></div>
         ))}
-      </div>
+      </dl>
     </section>
 
     <!-- Connect -->
-    <section class="about-section animate-on-scroll">
-      <div class="about-section__header">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        <h2>Connect</h2>
-      </div>
-      <div class="connect-grid">
-        <a href="https://github.com/AndresCdo" target="_blank" rel="noopener noreferrer" class="connect-card">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          <div>
-            <p class="connect-card__label">GitHub</p>
-            <p class="connect-card__handle">github.com/AndresCdo<span class="sr-only"> (opens in new tab)</span></p>
-          </div>
-          <svg class="connect-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/andrescdo/" target="_blank" rel="noopener noreferrer" class="connect-card">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          <div>
-            <p class="connect-card__label">LinkedIn</p>
-            <p class="connect-card__handle">andrescdo<span class="sr-only"> (opens in new tab)</span></p>
-          </div>
-          <svg class="connect-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-        </a>
-        <a href="https://twitter.com/AndresCdo" target="_blank" rel="noopener noreferrer" class="connect-card">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16h-4.267zm6.4 0l9.6 16m-16 -16l9.6 16"/></svg>
-          <div>
-            <p class="connect-card__label">Twitter / X</p>
-            <p class="connect-card__handle">@AndresCdo<span class="sr-only"> (opens in new tab)</span></p>
-          </div>
-          <svg class="connect-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-        </a>
-      </div>
+    <section class="record" aria-labelledby="connect-heading">
+      <header class="record__head">
+        <h2 id="connect-heading">Connect</h2>
+      </header>
+      <ul class="link-list" role="list">
+        {profiles.map(profile => (
+          <li>
+            <span class="meta">{profile.label}</span>
+            <a href={profile.href} target="_blank" rel="noopener noreferrer">{profile.handle}<NewTabHint /></a>
+          </li>
+        ))}
+      </ul>
     </section>
 
   </div>
 </BaseLayout>
 
 <style>
-  .page-content { padding-block: var(--space-16); }
+  .about-id { margin-bottom: var(--space-4); }
+  .page-lead p { margin-bottom: var(--space-4); }
+  .page-lead p:last-child { margin-bottom: 0; }
 
-  .about-label {
-    font-size: var(--text-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--color-brand);
-    margin-bottom: var(--space-3);
+  /* ── Dated entries: period on the left, detail on the right ── */
+  .role {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 9), minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: baseline;
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-rule);
   }
+  .role > .role__period { grid-column: span 2; }
+  .role > div { grid-column: 3 / -1; }
+  .role:first-child { padding-top: 0; }
+  .role:last-child { border-bottom: 0; padding-bottom: 0; }
 
-  /* ── Hero ── */
-  .about-hero {
-    margin-bottom: var(--space-16);
-    padding-bottom: var(--space-16);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .about-hero-content {
-    display: flex;
-    gap: var(--space-10);
-    align-items: flex-start;
-  }
-
-  .about-avatar {
-    flex-shrink: 0;
-    position: relative;
-  }
-  .about-avatar__ring {
-    position: absolute;
-    inset: -6px;
-    border-radius: var(--radius-2xl);
-    background: var(--gradient-brand);
-    opacity: 0.3;
-    animation: pulse-glow 3s ease infinite;
-  }
-  .about-avatar__inner {
-    position: relative;
-    width: 80px;
-    height: 80px;
-    border-radius: var(--radius-xl);
-    background: var(--color-surface);
-    border: 2px solid var(--color-border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .about-hero h1 {
-    margin-bottom: var(--space-2);
-    font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
-  }
-
-  .about-tagline {
-    font-size: var(--text-xl);
-    font-weight: 600;
-    color: var(--color-brand);
-    margin-bottom: var(--space-5);
-  }
-
-  .about-bio {
-    font-size: var(--text-lg);
-    color: var(--color-text-muted);
-    max-width: 60ch;
-    line-height: var(--leading-normal);
-    margin-bottom: var(--space-4);
-  }
-
-  .about-cta {
-    margin-top: var(--space-8);
-    display: flex;
-    gap: var(--space-4);
-    flex-wrap: wrap;
-  }
-
-  /* ── Sections ── */
-  .about-section {
-    margin-bottom: var(--space-16);
-  }
-
-  .about-section__header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    margin-bottom: var(--space-8);
-    padding-bottom: var(--space-3);
-    border-bottom: 1px solid var(--color-border);
-  }
-  .about-section__header h2 {
-    margin: 0;
-  }
-
-  /* ── Publication and education ── */
-  .about-list > div { padding-block: var(--space-4); }
-  .about-list > div + div { border-top: 1px solid var(--color-border); }
-  .about-list h3 { font-size: var(--text-lg); margin-bottom: var(--space-1); }
-  .about-list p { color: var(--color-text-muted); }
-
-  /* ── Timeline ── */
-  .timeline {
-    position: relative;
-    padding-left: var(--space-8);
-  }
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 7px;
-    top: 4px;
-    bottom: 4px;
-    width: 2px;
-    background: var(--gradient-brand);
-    border-radius: var(--radius-full);
-    opacity: 0.3;
-  }
-
-  .timeline-item {
-    position: relative;
-    padding-bottom: var(--space-8);
-  }
-  .timeline-item:last-child { padding-bottom: 0; }
-
-  .timeline-dot {
-    position: absolute;
-    left: calc(-1 * var(--space-8) + 3px);
-    top: 4px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--color-brand);
-    border: 2px solid var(--color-bg);
-    box-shadow: 0 0 0 3px var(--color-brand-alpha);
-  }
-
-  .timeline-period {
-    font-size: var(--text-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-brand);
-    margin-bottom: var(--space-1);
-    display: block;
-  }
-
-  .timeline-title {
-    font-size: var(--text-lg);
-    margin-bottom: var(--space-2);
-  }
-
-  .timeline-desc {
-    font-size: var(--text-base);
-    color: var(--color-text-muted);
-    line-height: var(--leading-normal);
-    max-width: 70ch;
-    margin: 0;
+  .role__title { font-size: var(--text-lg); margin-bottom: var(--space-1); }
+  .role__org { color: var(--color-text-muted); margin-bottom: var(--space-3); }
+  .role__org:last-child { margin-bottom: 0; }
+  .role__highlights {
+    max-width: 66ch;
     padding-left: var(--space-5);
   }
-  .timeline-org { color: var(--color-text); margin-bottom: var(--space-2); }
-  .timeline-link { display: inline-block; margin-top: var(--space-3); font-weight: 600; }
+  .role__highlights li + li { margin-top: var(--space-1); }
+  .role__link { margin-top: var(--space-3); font-weight: 700; }
 
-  /* ── Skills ── */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: var(--space-5);
-  }
-
-  .skill-group {
-    background: var(--gradient-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    padding: var(--space-5);
-    transition: border-color var(--transition), box-shadow var(--transition);
-  }
-  .skill-group:hover {
-    border-color: var(--color-brand-alpha);
-    box-shadow: var(--shadow-md);
-  }
-
-  .skill-group-title {
-    font-size: var(--text-sm);
-    font-weight: 600;
-    margin-bottom: var(--space-4);
-    color: var(--color-heading);
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .skill-group-icon {
-    width: 1rem;
-    height: 1rem;
-    color: var(--color-brand);
-    flex-shrink: 0;
-  }
-
-  /* ── Connect ── */
-  .connect-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--space-4);
-  }
-
-  .connect-card {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-5) var(--space-6);
-    background: var(--gradient-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    text-decoration: none;
-    color: var(--color-text);
-    transition:
-      border-color var(--transition),
-      box-shadow var(--transition),
-      transform var(--transition-fast),
-      color var(--transition);
-  }
-  .connect-card:hover {
-    border-color: var(--color-brand);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-    text-decoration: none;
-    color: var(--color-heading);
-  }
-
-  .connect-card svg:first-child {
-    flex-shrink: 0;
-    color: var(--color-brand);
-  }
-
-  .connect-card__label {
-    font-size: var(--text-xs);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-text-muted);
-    margin-bottom: 2px;
-  }
-  .connect-card__handle {
-    font-size: var(--text-base);
-    font-weight: 500;
-    margin: 0;
-  }
-
-  .connect-card__arrow {
-    margin-left: auto;
-    color: var(--color-text-muted);
-    transition: color var(--transition), transform var(--transition-fast);
-    flex-shrink: 0;
-  }
-  .connect-card:hover .connect-card__arrow {
-    color: var(--color-brand);
-    transform: translate(2px, -2px);
-  }
-
-  @media (max-width: 768px) {
-    .about-hero-content {
-      flex-direction: column;
-      gap: var(--space-6);
-    }
+  @media (max-width: 640px) {
+    .role { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
+    .role > .role__period,
+    .role > div { grid-column: 1 / -1; }
   }
 </style>

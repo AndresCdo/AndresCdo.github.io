@@ -1,14 +1,26 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewTabHint from '../../components/NewTabHint.astro';
 import { site } from '../../data/site';
 
 const repo = 'https://github.com/StarExecMiami/StarExec';
 const pr = (n: number) => `${repo}/pull/${n}`;
 
 const metrics = [
-  { value: '2,200+', label: 'commits', href: `${repo}/commits/containerised?author=AndresCdo` },
-  { value: '300+',   label: 'merged pull requests', href: `${repo}/pulls?q=is%3Apr+is%3Amerged+author%3AAndresCdo` },
-  { value: '61',     label: 'legacy tables covered by the staging ETL', href: pr(507) },
+  { value: '2,200+', label: 'commits',                                  source: 'Commit history on GitHub', href: `${repo}/commits/containerised?author=AndresCdo` },
+  { value: '300+',   label: 'merged pull requests',                     source: 'Pull requests on GitHub',  href: `${repo}/pulls?q=is%3Apr+is%3Amerged+author%3AAndresCdo` },
+  { value: '61',     label: 'legacy tables covered by the staging ETL', source: 'Pull request #507',        href: pr(507) },
+];
+
+// The release path described under "Releases that can be stopped or rolled back", in order.
+// Each line restates that description; keep the two in step.
+const releasePath = [
+  { step: 'Publish',    detail: 'The tested image is published by its immutable digest.' },
+  { step: 'Staging',    detail: 'That digest is deployed to staging.' },
+  { step: 'Smoke test', detail: 'A real job runs as a smoke test.' },
+  { step: 'Approval',   detail: 'Production waits for manual approval.', gate: true },
+  { step: 'Backup',     detail: 'A database backup is taken first.' },
+  { step: 'Production', detail: 'Helm upgrades production and rolls back if the upgrade fails.' },
 ];
 
 const work = [
@@ -17,6 +29,7 @@ const work = [
     problem: 'A container image reaching production should be the same one that was tested, and a bad release should be easy to undo.',
     action: 'I built a pipeline that publishes an image by its immutable digest, deploys that digest to staging and runs a real job as a smoke test. Production waits for manual approval, takes a database backup first, and rolls back if the Helm upgrade fails.',
     prs: [544, 545, 550],
+    showReleasePath: true,
   },
   {
     title: 'Uploads treated as hostile input',
@@ -50,27 +63,30 @@ const work = [
     author: { '@type': 'Person', name: site.name },
   }}
 >
-  <article class="wrapper case">
-    <header class="case-header">
-      <p class="case-label">Case study · Feb 2025 – Present</p>
+  <article class="wrapper">
+    <header class="page-header case-header">
+      <p class="meta case-label">Case study · Feb 2025 – Present</p>
       <h1>Moving a legacy research platform to containers</h1>
-      <p class="case-lead">
+      <p class="page-lead">
         StarExec lets researchers run and compare automated reasoning tools on shared compute nodes.
         I work on it as a remote contract engineer, from the container images up to the user interface.
       </p>
     </header>
 
-    <ul class="case-metrics" role="list">
-      {metrics.map(m => (
-        <li>
-          <a href={m.href} target="_blank" rel="noopener noreferrer">
-            <strong>{m.value}</strong>
-            <span>{m.label}<span class="sr-only"> (opens in new tab)</span></span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <p class="case-note">Counts from GitHub, December 2026. Each number links to its source.</p>
+    <section class="case-metrics" aria-labelledby="metrics-caption">
+      <p class="meta" id="metrics-caption">Counts from GitHub, December 2026. Each figure names its source.</p>
+      <ul class="ledger" role="list">
+        {metrics.map(m => (
+          <li>
+            <strong class="ledger__value"><span class="mark">{m.value}</span></strong>
+            <span class="ledger__detail">
+              <span>{m.label}</span>
+              <a class="ledger__source meta" href={m.href} target="_blank" rel="noopener noreferrer">{m.source}<NewTabHint /></a>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
 
     <div class="case-body">
       {work.map(item => (
@@ -79,13 +95,28 @@ const work = [
           <div>
             <p><strong>Problem.</strong> {item.problem}</p>
             <p><strong>What I did.</strong> {item.action}</p>
-            <p class="case-prs">
+            <p class="case-prs meta">
               Pull requests:
               {item.prs.map(n => (
                 <a href={pr(n)} target="_blank" rel="noopener noreferrer">#{n}<span class="sr-only"> (opens in new tab)</span></a>
               ))}
             </p>
           </div>
+
+          {item.showReleasePath && (
+            <figure class="release-path">
+              <ol role="list">
+                {releasePath.map((stage, i) => (
+                  <li class:list={{ 'is-gate': stage.gate }}>
+                    <span class="release-path__n meta">{String(i + 1).padStart(2, '0')}{stage.gate && ' · manual'}</span>
+                    <strong>{stage.step}</strong>
+                    <span class="release-path__detail">{stage.detail}</span>
+                  </li>
+                ))}
+              </ol>
+              <figcaption class="meta">The release path described above, in order.</figcaption>
+            </figure>
+          )}
         </section>
       ))}
 
@@ -105,66 +136,88 @@ const work = [
     </div>
 
     <footer class="case-footer">
-      <a class="btn btn--primary btn--lg" href={site.hireUrl}>Contact me about a role</a>
+      <a class="btn btn--lg" href={site.hireUrl}>Contact me about a role</a>
       <a class="btn btn--outline btn--lg" href="/resume/">View resume</a>
     </footer>
   </article>
 </BaseLayout>
 
 <style>
-  .case { padding-block: var(--space-16); }
-  .case-header { max-width: 46rem; margin-bottom: var(--space-10); }
-  .case-header h1 { margin-bottom: var(--space-5); text-wrap: balance; }
-  .case-label {
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--color-brand);
-    margin-bottom: var(--space-3);
-  }
-  .case-lead { font-size: var(--text-lg); color: var(--color-text-muted); }
+  .case-header { padding-bottom: var(--space-10); }
+  .case-header h1 { max-width: 16em; }
+  .case-label { margin-bottom: var(--space-4); }
 
+  /* Eight of the twelve layout columns */
   .case-metrics {
+    --cols: 8;
+    width: calc((100% - 11 * var(--gutter)) / 12 * 8 + 7 * var(--gutter));
+  }
+  .case-metrics > .meta { margin-bottom: var(--space-2); }
+
+  .case-body { margin-top: var(--space-16); }
+  .case-item {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-8) var(--gutter);
+    padding-block: var(--space-10) var(--space-12);
+    border-top: 1px solid var(--color-text);
+  }
+  .case-item > h2 { grid-column: span 5; font-size: var(--text-xl); line-height: 1.15; }
+  .case-item > div { grid-column: span 7; }
+  .case-prs a { margin-left: var(--space-3); padding-block: var(--space-2); }
+
+  /* ── Release path: six stages, read left to right ── */
+  .release-path { grid-column: 1 / -1; }
+  .release-path ol {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-block: 1px solid var(--color-border);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border: 1px solid var(--color-text);
   }
-  .case-metrics a {
+  .release-path li {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
-    padding: var(--space-6) var(--space-4) var(--space-6) 0;
+    padding: var(--space-3) var(--space-3) var(--space-4);
+  }
+  .release-path li + li { border-left: 1px solid var(--color-text); }
+  /* The one stage a person has to act on */
+  .release-path li.is-gate { background: var(--color-bg-alt); }
+  .release-path li.is-gate .release-path__n { color: var(--color-text); }
+  .release-path strong { font-weight: 800; }
+  .release-path__detail {
+    font-size: var(--text-sm);
+    line-height: 1.4;
     color: var(--color-text-muted);
   }
-  .case-metrics strong { font-size: var(--text-4xl); line-height: 1; color: var(--color-brand); }
-  .case-metrics a:hover > span { color: var(--color-brand); text-decoration: underline; }
-  .case-note { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
-
-  .case-body { margin-top: var(--space-12); }
-  .case-item {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--space-10);
-    padding-block: var(--space-10);
-    border-top: 1px solid var(--color-border);
-  }
-  .case-item h2 { font-size: var(--text-2xl); text-wrap: balance; }
-  .case-item p a { text-decoration: underline; text-underline-offset: 3px; }
-  .case-prs { font-size: var(--text-sm); color: var(--color-text-muted); }
-  .case-prs a { margin-left: var(--space-3); font-family: var(--font-mono); }
+  .release-path figcaption { margin-top: var(--space-3); }
 
   .case-footer {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4);
+    gap: var(--space-3);
     padding-top: var(--space-10);
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--color-text);
+  }
+
+  @media (max-width: 900px) {
+    .case-metrics { width: auto; }
+    .release-path ol { grid-template-columns: minmax(0, 1fr); }
+    .release-path li {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      column-gap: var(--space-3);
+      align-items: baseline;
+      padding: var(--space-3);
+    }
+    .release-path li + li { border-left: 0; border-top: 1px solid var(--color-text); }
+    .release-path__n { grid-row: span 2; }
+    .release-path__detail { grid-column: 2; }
   }
 
   @media (max-width: 768px) {
-    .case-metrics { grid-template-columns: 1fr; }
-    .case-metrics a { padding-block: var(--space-4); }
-    .case-metrics li + li { border-top: 1px solid var(--color-border); }
-    .case-item { grid-template-columns: 1fr; gap: var(--space-4); }
+    .case-item { row-gap: var(--space-4); }
+    .case-item > h2,
+    .case-item > div { grid-column: 1 / -1; }
   }
 </style>
