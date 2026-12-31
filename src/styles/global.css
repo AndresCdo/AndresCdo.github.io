@@ -311,8 +311,8 @@ pre.astro-code { background-color: var(--color-code-bg) !important; }
   padding-block: var(--space-10) var(--space-16);
   border-top: 1px solid var(--color-text);
 }
-.record > * { grid-column: span 9; --cols: 9; }
-.record > .record__head { grid-column: span 3; }
+.record > * { grid-column: 4 / -1; --cols: 9; }
+.record > .record__head { grid-column: 1 / 4; }
 
 /* Rows that repeat the columns of the block they sit in */
 .ledger > li,
@@ -576,8 +576,10 @@ pre.astro-code { background-color: var(--color-code-bg) !important; }
   .post-row,
   .link-list > li,
   .spec > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
-  .post-row > *,
-  .link-list > li > *,
+  .post-row > time,
+  .post-row > div,
+  .link-list > li > :first-child,
+  .link-list a,
   .spec dt,
   .spec dd { grid-column: 1 / -1; }
 }
