@@ -13,6 +13,7 @@ Portfolio, resume and technical blog of Andres Caicedo, full-stack and DevOps en
 | Framework | Astro 7 |
 | Language | TypeScript (strict) |
 | Styling | CSS custom properties (single global token file) |
+| Fonts | Chivo and Chivo Mono, self-hosted through Astro's Fonts API |
 | Content | Astro Content Collections + Zod |
 | Package manager | pnpm |
 | Deploy | GitHub Pages via GitHub Actions |
@@ -49,7 +50,7 @@ pnpm preview
 ```
 .
 ├── src/
-│   ├── components/       # Header, Footer, ProjectCard, SystemIcon
+│   ├── components/       # Header, Footer, ProjectEntry, NewTabHint
 │   ├── content.config.ts # Content Collections schema (Zod)
 │   ├── content/
 │   │   └── blog/         # Markdown blog posts
@@ -119,6 +120,29 @@ Dark/light mode is implemented with CSS `data-theme` on `<html>`. The active the
 persists in `localStorage` and respects `prefers-color-scheme` as the initial
 default. A `<script is:inline>` in `<head>` applies it before first render —
 no flash of unstyled content.
+
+---
+
+## Design
+
+The site reads as a technical record: plain statements, with each figure next to
+the public source that backs it. These rules keep it that way.
+
+- **Type.** Chivo for headings (weight 800) and text (400), Chivo Mono for
+  anything that is data: dates, sources, technology lists and code. Both are
+  declared under `fonts` in `astro.config.mjs`. Astro downloads them from Google
+  Fonts during the build and serves them from the site, so `pnpm build` needs
+  network access and visitors make no third-party font requests.
+- **Colour.** Paper, ink and one highlighter yellow (`--color-mark`). The yellow
+  has three jobs only: marking evidence figures, hover and focus. It is not a
+  background, border or decoration colour. Tokens sit at the top of
+  `src/styles/global.css`, with the dark set under `[data-theme='dark']`.
+- **Layout.** Every multi-column block sits on the same twelve columns. A section
+  is a ruled row (`.record`) with its label in the first three columns. Projects
+  and posts are rows separated by hairlines, not cards.
+- **Motion.** Short colour transitions on hover and focus, nothing else. Content
+  never waits for JavaScript or scrolling to become visible.
+- **Not used.** Gradients, shadows, blur, pill badges, decorative icons and emoji.
 
 ---
 
